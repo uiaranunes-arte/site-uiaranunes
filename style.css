@@ -199,3 +199,16 @@ footer{padding-bottom:96px}
 .card .pic,.scard .pic{min-height:0;height:auto}
 .scard .pic{place-items:center end}
 @media(max-width:760px){.scard .pic{place-items:center}}
+
+/* Ajuste 2: aquarelas do mesmo tamanho (ou maiores) que antes; só a sobra branca diminui.
+   Nas grades, todas as obras de uma fileira ficam com a mesma altura. */
+.card .pic{aspect-ratio:5/6;--m:clamp(12px,1.6vw,20px)}
+.card .pic img{height:100%;max-height:none;object-fit:contain;padding:var(--m)}
+.scard .pic{aspect-ratio:1/1;max-height:640px;width:100%;--m:clamp(14px,2vw,26px)}
+.scard .pic img{height:100%;max-height:none;object-fit:contain;padding:var(--m)}
+.feat .art{--m:clamp(16px,2.4vw,32px)}
+.feat .art img{padding:var(--m);max-height:calc(72vh + 2*var(--m))}
+@media(max-width:760px){.feat .art img{max-height:calc(60vh + 2*var(--m))}}
+.work .pic{--m:clamp(14px,2.5vw,32px)}
+.work .pic img{padding:var(--m);max-height:calc(78vh + 2*var(--m))}
+.card .pic{aspect-ratio:9/11;--m:clamp(10px,1.2vw,14px)}
