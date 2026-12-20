@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<title>Sobre a artista · Uiara Nunes</title>
+<meta name="description" content="Conheça Uiara Nunes, artista que retrata o Brasil em aquarela.">
+<meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sobre">
+<header></header>
+<main>
+  <section><div class="wrap about">
+    <img src="img/uiara.jpg" alt="Retrato de Uiara Nunes sorrindo diante de uma parede de barro">
+    <div>
+      <p class="label">Sobre a artista</p>
+      <h1>Uiara Nunes</h1>
+      <p>Meu primeiro contato com a aquarela aconteceu quando uma grande amiga resolveu me emprestar sua caixa de tubos de tinta. Não que já tivesse me visto pintar ou desenhar, mas porque achou que talvez eu pudesse gostar daquilo que eu desconhecia completamente e que sequer tinha pensado em fazer. Comecei a experimentar a aquarela; comprei livros e segui tutoriais. No começo, eu voltava às tintas pela calma que sentia enquanto pintava. Depois, passei a ter aulas regulares. Aos poucos, fui descobrindo que a aquarela também era um jeito de mostrar como eu via as coisas.</p>
+      <p>Desde então, nunca deixei de estudar e pintar. Pinto principalmente em aquarela e também gosto de explorar o pastel oleoso. Na aquarela, parto de uma paleta reduzida porque me encanta ver a mágica de alcançar diversos tons harmônicos com poucas tintas. Costumo deixar o papel em branco ao redor das figuras retratadas porque também gosto de como elas se destacam nesse espaço, o que me lembra as aquarelas científicas.</p>
+      <p>Foi dando aulas de português como língua estrangeira, tentando responder às perguntas dos meus alunos e ouvindo o que eles traziam de suas experiências e percepções, que comecei a observar melhor o Brasil. Afinal, a gente precisa do outro para se ver, não é mesmo? Em viagens, prestei mais atenção às diferenças entre os estados e voltei meu olhar para coisas que, de tão familiares, eu quase não percebia.</p>
+      <p>Essa é a curiosidade que orienta a escolha dos temas que busco retratar. Em cada série, parto de algo que considero representativo ou simplesmente presente no cotidiano de quem vive no Brasil. Por isso, decido conhecer melhor o tema e aprender sobre ele. Acredite: se o tema foi escolhido, ele tem uma relação profunda com o Brasil e vale a pena conhecê-lo melhor.</p>
+      <p><strong>É esse o projeto que reúne minhas aquarelas: retratar o Brasil com o olhar de quem quer se aproximar e enxergar de verdade o seu país.</strong></p>
+      <ul class="social" id="social"></ul>
+      <div class="row"><a class="btn" href="obras.html">Ver obras disponíveis</a><a class="btn alt" href="series.html">Conhecer as séries</a></div>
+    </div>
+  </div></section>
+</main>
+<footer></footer>
+<script src="site.js"></script>
+<script>
+{
+  const so = [['Instagram', CONTATO.instagram], ['WhatsApp', waLink('Olá, Uiara.')], ['E-mail', CONTATO.email && 'mailto:' + CONTATO.email]];
+  document.getElementById('social').innerHTML = so.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

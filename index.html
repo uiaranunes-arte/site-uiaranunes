@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<title>Uiara Nunes · Aquarelas</title>
+<meta name="claude:search" content="Site de uma artista que vende aquarelas originais inspiradas no Brasil. A página inicial mostra uma aquarela inteira em destaque, as séries, as obras disponíveis com preço, as garantias da compra e a apresentação da artista. Visual de galeria em tons de papel, oliva, ocre, terracota e azul.">
+<meta name="description" content="Aquarelas originais de Uiara Nunes, inspiradas no Brasil. Conheça as séries e veja as obras disponíveis.">
+<meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="inicio">
+<header></header>
+<main>
+  <!-- 1. Quem é, o que vende, e uma obra inteira -->
+  <div class="wrap feat">
+    <div>
+      <p class="label">Obras originais</p>
+      <h1>Uiara Nunes</h1>
+      <p class="lead">O Brasil em aquarela.</p>
+      <div class="row"><a class="btn" href="obras.html">Ver obras disponíveis</a><a class="btn alt" href="series.html">Conhecer as séries</a></div>
+    </div>
+    <div id="destaque"></div>
+  </div>
+
+  <!-- 2. Séries -->
+  <section class="band"><div class="wrap">
+    <div style="text-align:center;margin-bottom:clamp(28px,4vw,48px)">
+      <h2>Séries</h2>
+      <p class="lead" style="margin-inline:auto">Conjuntos de obras dedicados a temas representativos do Brasil.</p>
+    </div>
+    <div class="slist" id="series"></div>
+  </div></section>
+
+  <!-- 3. O que dá para comprar agora -->
+  <section><div class="wrap">
+    <div style="text-align:center;margin-bottom:clamp(28px,4vw,48px)">
+      <h2>Obras disponíveis</h2>
+      <p class="lead" style="margin-inline:auto">Aquarelas originais disponíveis para aquisição.</p>
+    </div>
+    <div class="avail" id="disp"></div>
+    <div class="row" style="justify-content:center;margin-top:40px"><a class="btn alt" href="obras.html">Ver todas as obras</a></div>
+  </div></section>
+
+  <!-- 4. A artista -->
+  <section id="sobre" class="band"><div class="wrap about destaque">
+    <img src="img/uiara.jpg" alt="Retrato de Uiara Nunes sorrindo diante de uma parede de barro">
+    <div class="short">
+      <p class="label">Sobre a artista</p>
+      <h2>Uiara Nunes</h2>
+      <p>Meu primeiro contato com a aquarela aconteceu quando uma grande amiga resolveu me emprestar sua caixa de tubos de tinta. Não que já tivesse me visto pintar ou desenhar, mas porque achou que talvez eu pudesse gostar daquilo que eu desconhecia completamente e que sequer tinha pensado em fazer. Comecei a experimentar a aquarela; comprei livros e segui tutoriais. No começo, eu voltava às tintas pela calma que sentia enquanto pintava. Depois, passei a ter aulas regulares. Aos poucos, fui descobrindo que a aquarela também era um jeito de mostrar como eu via as coisas.</p>
+      <p><a class="more" href="sobre.html">Ler mais sobre a artista →</a></p>
+      <ul class="social" id="social"></ul>
+    </div>
+  </div></section>
+
+  <!-- 5. Por que comprar com tranquilidade -->
+  <section style="padding-block:clamp(36px,5vw,64px)"><div class="wrap trust">
+    <div><b>Obra original</b><span>Peça única, acompanhada de certificado de autenticidade.</span></div>
+    <div><b>Envio</b><span>Frete incluído no valor da obra, para todo o território nacional.</span></div>
+    <div><b>Pagamento</b><span>Cartão de crédito, em ambiente seguro (Asaas).</span></div>
+    <div><b>Aquisição de mais de uma obra</b><span>Consulte condições especiais pelo <a href="https://wa.me/5584994616182?text=Ol%C3%A1%2C%20Uiara.%20Gostaria%20de%20consultar%20condi%C3%A7%C3%B5es%20para%20adquirir%20mais%20de%20uma%20obra." target="_blank" rel="noopener">WhatsApp</a>.</span></div>
+  </div></section>
+
+</main>
+<footer></footer>
+<script src="site.js"></script>
+<script>
+{
+  const d = OBRAS.filter(o => !vendida(o) && o.img);
+  const f = OBRAS.find(o => o.id === DESTAQUE) || d[0];
+  document.getElementById('destaque').innerHTML = `<a class="art" href="obra.html#${esc(f.id)}"><img src="img/${esc(f.img)}" alt="${esc(f.alt)}"></a>
+    <div class="cap"><span><b>${esc(f.nome)}</b> · Série ${esc(SERIES[f.serie].nome)}</span><span>${vendida(f) ? '<a href="obras.html">Ver obras disponíveis</a>' : brl(f.preco) + ' · disponível'}</span></div>`;
+  document.getElementById('series').innerHTML = Object.entries(SERIES).map(([id, s]) => cardSerie(id, s)).join('');
+  document.getElementById('disp').innerHTML = d.map(cardObra).join('');
+  const so = [['Instagram', CONTATO.instagram], ['WhatsApp', waLink('Olá, Uiara.')], ['E-mail', CONTATO.email && 'mailto:' + CONTATO.email]];
+  document.getElementById('social').innerHTML = so.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+}
+</script>
+</body>
+</html>

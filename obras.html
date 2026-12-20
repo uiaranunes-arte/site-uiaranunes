@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<title>Obras originais à venda · Uiara Nunes</title>
+<meta name="description" content="Aquarelas originais de Uiara Nunes à venda. Cada obra é única e acompanha certificado de autenticidade.">
+<meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="obras">
+<header></header>
+<div class="promo"><span>Frete incluído para todo o Brasil</span><span>Pagamento por cartão de crédito</span><span><a href="https://wa.me/5584994616182?text=Ol%C3%A1%2C%20Uiara.%20Gostaria%20de%20consultar%20condi%C3%A7%C3%B5es%20para%20adquirir%20mais%20de%20uma%20obra." target="_blank" rel="noopener" style="color:inherit">Condições especiais para aquisição de mais de uma obra</a></span></div>
+<main class="wrap">
+  <div style="padding-top:clamp(32px,5vw,56px)">
+    <h1>Obras originais à venda</h1>
+    <p class="lead">Cada aquarela é única e acompanha certificado de autenticidade.</p>
+  </div>
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="Série"></div>
+    <div class="row" style="margin:0;align-items:center">
+      <label><input type="checkbox" id="disp"> Somente disponíveis</label>
+      <select id="ordem" aria-label="Ordenar">
+        <option value="serie">Ordem da série</option>
+        <option value="disp">Disponíveis primeiro</option>
+        <option value="nome">Nome (A a Z)</option>
+      </select>
+    </div>
+  </div>
+  <p class="meta" id="total"></p>
+  <div class="grid" id="grid"></div>
+
+  <section>
+    <div class="about" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)">
+      <div><p class="label">Sobre as obras</p><h2>Técnica e materiais</h2></div>
+      <div>
+        <p>Pinto com uma paleta reduzida, buscando muitos tons harmônicos a partir de poucas tintas, e deixo o papel em branco ao redor das figuras, como nas aquarelas científicas.</p>
+        <p>Cada obra é uma aquarela original sobre papel 100% algodão, de 24 × 32 cm, enviada sem moldura e com certificado de autenticidade.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer></footer>
+<script src="site.js"></script>
+<script>
+{
+  const st = {serie: 'todas', disp: false, ordem: 'serie'};
+  const chips = [['todas', 'Todas'], ...Object.entries(SERIES).map(([k, s]) => [k, s.nome])];
+  const elC = document.getElementById('chips');
+  const draw = () => {
+    elC.hidden = chips.length < 3;
+    elC.innerHTML = chips.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.serie === k}">${esc(n)}</button>`).join('');
+    let l = OBRAS.filter(o => (st.serie === 'todas' || o.serie === st.serie) && (!st.disp || !vendida(o)));
+    if (st.ordem === 'nome') l.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+    else if (st.ordem === 'disp') l.sort((a, b) => vendida(a) - vendida(b) || a.n - b.n);
+    else l.sort((a, b) => a.n - b.n);
+    document.getElementById('total').textContent = l.length + (l.length === 1 ? ' obra' : ' obras');
+    document.getElementById('grid').innerHTML = l.length ? l.map(cardObra).join('') : '<p class="empty">Nenhuma obra com esses filtros.</p>';
+  };
+  elC.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.serie = b.dataset.k; draw(); } });
+  document.getElementById('disp').addEventListener('change', e => { st.disp = e.target.checked; draw(); });
+  document.getElementById('ordem').addEventListener('change', e => { st.ordem = e.target.value; draw(); });
+  draw();
+}
+</script>
+</body>
+</html>

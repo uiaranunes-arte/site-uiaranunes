@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<title>Obra · Uiara Nunes</title>
+<meta name="description" content="Aquarela original de Uiara Nunes.">
+<meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="obras">
+<header></header>
+<main class="wrap">
+  <a class="back" id="voltar" href="obras.html">← Todas as obras</a>
+  <div id="obra"></div>
+  <section id="mais" style="padding-top:clamp(32px,5vw,56px)"></section>
+</main>
+<footer></footer>
+<script src="site.js"></script>
+<script>
+{
+  const el = document.getElementById('obra');
+  const draw = () => {
+    const id = location.hash.slice(1);
+    const o = OBRAS.find(x => x.id === id);
+    if (!o) { el.innerHTML = '<p class="empty">Obra não encontrada. <a href="obras.html">Ver todas as obras</a>.</p>'; return; }
+    document.title = o.nome + ' · Uiara Nunes';
+    const s = SERIES[o.serie];
+    const wa = waLink('Olá, Uiara. Gostaria de informações sobre a aquarela ' + o.nome + ' (' + codigo(o) + ').');
+    const compra = vendida(o)
+      ? `<span class="tag">Vendida</span><p class="note">Esta obra foi vendida. Consulte as <a href="obras.html">obras disponíveis</a>.</p>`
+      : `<div class="price">${brl(o.preco)}</div>
+         <div class="row">
+           <a class="btn" href="${esc(o.cartao)}" target="_blank" rel="noopener">Comprar</a>
+           ${wa ? `<a class="btn alt" href="${esc(wa)}" target="_blank" rel="noopener">Informações pelo WhatsApp</a>` : '<a class="btn alt" href="#">Tirar dúvidas <span class="tbd" style="margin-left:6px">WhatsApp a confirmar</span></a>'}
+         </div>
+         <p class="note">Pagamento com cartão de crédito, processado com segurança pelo Asaas. Frete incluído para todo o Brasil.</p>`;
+    el.innerHTML = `<div class="work">
+      <div class="pic">${o.img ? `<img src="img/${esc(o.img)}" alt="${esc(o.alt)}" data-zoom="${esc(o.nome)} · clique para fechar" tabindex="0"><p class="hint">Clique na imagem para ampliar</p>` : '<p class="none">Foto em breve</p>'}</div>
+      <div>
+        <p class="label">Série ${esc(s.nome)} · número ${o.n} · ${codigo(o)}</p>
+        <h1>${esc(o.nome)}</h1>
+        <p>Aquarela original sobre papel 100% algodão, 24 × 32 cm, sem moldura. Acompanha certificado de autenticidade.</p>
+        ${compra}
+        <div class="info">
+          <details open><summary>Envio</summary><p>Frete incluído no valor da obra, com envio para todo o território nacional.</p></details>
+          <details><summary>Certificado de autenticidade</summary><p>Toda obra acompanha certificado de autenticidade.</p></details>
+          <details><summary>Aquisição de mais de uma obra</summary><p>Para a aquisição de mais de uma obra, consulte condições especiais pelo ${waA('WhatsApp', 'Olá, Uiara. Gostaria de consultar condições para adquirir mais de uma obra.')}.</p></details>
+          <details><summary>Sobre a série</summary><p>${esc(s.texto)}</p></details>
+          <details><summary>Trocas e devoluções</summary><p>O comprador pode exercer o direito de arrependimento em até 7 dias após o recebimento, conforme o art. 49 do Código de Defesa do Consumidor. Para solicitar a devolução, entre em contato pelo ${waA('WhatsApp', 'Olá, Uiara. Gostaria de solicitar a devolução da aquarela ' + o.nome + ' (' + codigo(o) + ').')}.</p></details>
+        </div>
+      </div></div>`;
+    const outras = OBRAS.filter(x => x.serie === o.serie && x.id !== o.id).sort((a, b) => a.n - b.n);
+    document.getElementById('mais').innerHTML = outras.length ? `<h2>Outras obras da série</h2><div class="grid" style="margin-top:24px">${outras.map(cardObra).join('')}</div>
+      <div class="row" style="justify-content:center;margin-top:40px"><a class="btn alt" href="serie.html#${esc(o.serie)}">Ver a série completa</a></div>` : '';
+    scrollTo(0, 0);
+  };
+  addEventListener('hashchange', draw);
+  draw();
+}
+</script>
+</body>
+</html>

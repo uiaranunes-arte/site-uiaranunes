@@ -1,0 +1,109 @@
+// Dados das obras (vêm da planilha "Aquarelas - link Asaas"). Para marcar como vendida, troque status para 'vendida'.
+const CONTATO = {
+  whatsapp: '5584994616182',
+  email: 'uiaranunes@gmail.com',
+  instagram: 'https://www.instagram.com/uiarann/',
+  cpf: '048.380.294-89'
+};
+// Obra que aparece inteira na primeira tela do site
+const DESTAQUE = 'tucano-toco';
+const SERIES = {
+  passaros: {
+    nome: 'Pássaros brasileiros',
+    total: 12,
+    capa: 'arara-vermelha.jpg', // capa definida na planilha
+    resumo: 'Doze aves presentes no cotidiano de quem vive no Brasil, do joão-de-barro ao sabiá-laranjeira.',
+    texto: 'Esta série de aquarelas é dedicada a 12 aves brasileiras. Antes de escolher cada uma, observei quais pássaros estavam mais presentes no nosso cotidiano, mesmo em regiões diferentes, ou eram frequentemente associados ao Brasil. Identifiquei e pesquisei o que as distingue: do trabalho duro e do companheirismo do joão-de-barro ao canto regional do sabiá-laranjeira. Cada pássaro merece ser conhecido para além de suas cores, e sua imagem em aquarela convida você a contemplá-lo e ir além.'
+  }
+};
+const OBRAS = [
+  {id:'tucano-toco',nome:'Tucano-toco',serie:'passaros',n:1,img:'tucano-toco.jpg',preco:400,status:'vendida',alt:'Aquarela de um tucano-toco pousado num galho'},
+  {id:'arara-vermelha',nome:'Arara-vermelha',serie:'passaros',n:2,img:'arara-vermelha.jpg',preco:400,status:'vendida',alt:'Aquarela de uma arara-vermelha pousada num galho'},
+  {id:'bem-te-vi',nome:'Bem-te-vi',serie:'passaros',n:3,img:'bem-te-vi.jpg',preco:400,status:'vendida',alt:'Aquarela de um bem-te-vi de peito amarelo num galho'},
+  {id:'joao-de-barro',nome:'João-de-barro',serie:'passaros',n:4,img:'joao-de-barro.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/5k205x0gzf5l2sk4',alt:'Aquarela de dois joões-de-barro no ninho de barro'},
+  {id:'beija-flor-tesoura',nome:'Beija-flor-tesoura',serie:'passaros',n:5,img:'beija-flor-tesoura.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/4zfcv0d6w4l5bhd1',alt:'Aquarela de um beija-flor-tesoura roxo e verde num galho com folha'},
+  {id:'sabia-laranjeira',nome:'Sabiá-laranjeira',serie:'passaros',n:6,img:'sabia-laranjeira.jpg',preco:400,status:'vendida',alt:'Aquarela de um sabiá-laranjeira num galho'}
+];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+const codigo = o => 'PAS-' + String(o.n).padStart(2, '0');
+const vendida = o => o.status === 'vendida';
+const cardObra = o => `
+      <a class="card${vendida(o) ? ' sold' : ''}" href="obra.html#${esc(o.id)}">
+        <div class="pic">${o.img ? `<img src="img/${esc(o.img)}" alt="${esc(o.alt)}" loading="lazy">` : '<span class="none">Foto em breve</span>'}</div>
+        <h2>${esc(o.nome)}</h2>
+        <div class="meta">Aquarela sobre papel 100% algodão · <span style="white-space:nowrap">24 × 32 cm</span></div>
+        ${vendida(o) ? '<span class="tag">Vendida</span>' : `<div class="price">${brl(o.preco)}</div><span class="more">Ver a obra →</span>`}
+      </a>`;
+const cardSerie = (id, s) => {
+  const n = OBRAS.filter(o => o.serie === id).length, d = OBRAS.filter(o => o.serie === id && !vendida(o)).length;
+  return `<a class="scard" href="serie.html#${esc(id)}">
+    <div class="pic"><img src="img/${esc(s.capa)}" alt="" loading="lazy"></div>
+    <div><p class="label">${n} de ${s.total} obras pintadas · ${d} disponíveis</p><h3>${esc(s.nome)}</h3><p class="meta">${esc(s.resumo)}</p><span class="more">Ver a série →</span></div></a>`;
+};
+const waA = (txt, msg) => `<a href="${esc(waLink(msg))}" target="_blank" rel="noopener">${txt}</a>`;
+const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '?text=' + encodeURIComponent(txt) : '';
+
+{
+  const here = document.body.dataset.page;
+  const head = document.querySelector('header');
+  const links = [['index.html','Início','inicio'],['series.html','Séries','series'],['obras.html','Obras à venda','obras'],['sobre.html','Sobre','sobre']];
+  if (head) head.innerHTML = `<div class="wrap">
+    <a class="logo" href="index.html"><img src="img/ramo.webp" alt=""><span>Uiara Nunes<small>Original art inspired by Brazil</small></span></a>
+    <nav aria-label="Principal">${links.map(([h,t,k]) => `<a href="${h}"${here===k?' aria-current="page"':''}>${t}</a>`).join('')}</nav></div>`;
+  const foot = document.querySelector('footer');
+  if (foot) foot.innerHTML = `<div class="wrap">
+    <div class="fbrand">Uiara Nunes</div>
+    <p>© ${new Date().getFullYear()} Uiara Nunes. Todos os direitos reservados.</p>
+    <p>As obras e as imagens deste site são protegidas pela Lei de Direitos Autorais (Lei 9.610/98). A compra de uma obra original não transfere os direitos de reprodução. Para licenciamento de imagens, entre em contato${CONTATO.whatsapp ? ` pelo <a href="${esc(waLink('Olá, Uiara. Gostaria de informações sobre o licenciamento de uma imagem.'))}">WhatsApp</a>` : ' <span class="tbd">pelo WhatsApp, número a confirmar</span>'}.</p>
+    <p>Contato: ${CONTATO.email ? `<a href="mailto:${esc(CONTATO.email)}">${esc(CONTATO.email)}</a>` : '<span class="tbd">e-mail a confirmar</span>'} · Uiara Nunes · CPF ${CONTATO.cpf} · ${waA('WhatsApp (84) 99461-6182', 'Olá, Uiara.')} · Florianópolis, SC · CEP 88036-205</p>
+  </div>`;
+}
+
+// Janela suspensa: qualquer imagem com data-zoom abre ampliada
+{
+  const lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<img alt=""><button type="button" aria-label="Fechar">×</button><p></p>';
+  document.body.appendChild(lb);
+  const im = lb.querySelector('img'), cap = lb.querySelector('p'), x = lb.querySelector('button');
+  let back = null;
+  const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; back?.focus?.(); };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-zoom]');
+    if (!t) return;
+    e.preventDefault();
+    back = t;
+    im.src = t.currentSrc || t.src; im.alt = t.alt; cap.textContent = t.dataset.zoom || '';
+    lb.classList.add('on'); document.body.style.overflow = 'hidden'; x.focus();
+  });
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lb.classList.contains('on')) close();
+    if (e.key === 'Enter' && e.target.matches?.('[data-zoom]')) e.target.click();
+  });
+}
+
+// Desativa o menu "Salvar imagem" do botão direito nas obras (só dificulta, não impede)
+document.addEventListener('contextmenu', e => { if (e.target.closest('.pic, .art, .lb, .scard')) e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
+// Botão flutuante do WhatsApp
+if (CONTATO.whatsapp) {
+  const b = document.createElement('a');
+  b.className = 'wa-float';
+  b.href = waLink('Olá, Uiara. Gostaria de informações sobre suas obras.');
+  b.target = '_blank'; b.rel = 'noopener';
+  b.setAttribute('aria-label', 'Conversar pelo WhatsApp');
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+  document.body.appendChild(b);
+  // Some enquanto os botões de compra estão na tela, para não cobri-los
+  const vis = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); b.classList.toggle('off', vis.size > 0); });
+  const watch = () => document.querySelectorAll('.work .row').forEach(r => io.observe(r));
+  new MutationObserver(watch).observe(document.body, {childList: true, subtree: true});
+  watch();
+}
