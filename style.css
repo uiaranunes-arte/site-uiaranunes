@@ -212,3 +212,10 @@ footer{padding-bottom:96px}
 .work .pic{--m:clamp(14px,2.5vw,32px)}
 .work .pic img{padding:var(--m);max-height:calc(78vh + 2*var(--m))}
 .card .pic{aspect-ratio:9/11;--m:clamp(10px,1.2vw,14px)}
+
+/* Início: texto ao lado da obra em destaque, maior */
+.feat .intro .label{font-size:clamp(15px,1.5vw,20px);letter-spacing:.02em}
+.feat .intro h1{font-size:clamp(48px,7.6vw,104px);margin-bottom:.3em}
+.feat .intro .lead{font-size:clamp(20px,2.3vw,30px)}
+.feat .intro .row{margin-top:clamp(24px,3vw,40px);gap:14px}
+.feat .intro .btn{min-height:clamp(46px,4.4vw,58px);padding:0 clamp(22px,2.2vw,30px);font-size:clamp(16px,1.4vw,19px)}
