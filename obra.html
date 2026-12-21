@@ -50,7 +50,7 @@
           <details><summary>Certificado de autenticidade</summary><p>Toda obra acompanha certificado de autenticidade.</p></details>
           <details><summary>Aquisição de mais de uma obra</summary><p>Para a aquisição de mais de uma obra, consulte condições especiais pelo ${waA('WhatsApp', 'Olá, Uiara. Gostaria de consultar condições para adquirir mais de uma obra.')}.</p></details>
           <details><summary>Sobre a série</summary><p>${esc(s.texto)}</p></details>
-          <details><summary>Trocas e devoluções</summary><p>O comprador pode exercer o direito de arrependimento em até 7 dias após o recebimento, conforme o art. 49 do Código de Defesa do Consumidor. Para solicitar a devolução, entre em contato pelo ${waA('WhatsApp', 'Olá, Uiara. Gostaria de solicitar a devolução da aquarela ' + o.nome + ' (' + codigo(o) + ').')}.</p></details>
+          <details><summary>Trocas e devoluções</summary><p>Devoluções podem ser solicitadas em até 7 dias após o recebimento, pelo ${waA('WhatsApp', 'Olá, Uiara. Gostaria de solicitar a devolução da aquarela ' + o.nome + ' (' + codigo(o) + ').')}. A obra deve ser devolvida nas mesmas condições em que foi entregue, na embalagem original e acompanhada do certificado. Obras que apresentarem danos causados após a entrega não serão aceitas para devolução.</p></details>
         </div>
       </div></div>`;
     const outras = OBRAS.filter(x => x.serie === o.serie && x.id !== o.id).sort((a, b) => a.n - b.n);
