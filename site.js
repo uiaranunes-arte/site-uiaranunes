@@ -107,3 +107,20 @@ if (CONTATO.whatsapp) {
   new MutationObserver(watch).observe(document.body, {childList: true, subtree: true});
   watch();
 }
+
+// Aviso de envios do fim de ano (texto aprovado por Uiara em 20/12/2026).
+// Aparece uma vez por visitante e deixa de aparecer sozinho em 02/01/2027 (horário de Brasília).
+{
+  const KEY = 'aviso-envios-2026', FIM = new Date('2027-01-02T00:00:00-03:00');
+  let visto = false;
+  try { visto = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (new Date() < FIM && !visto && window.HTMLDialogElement) {
+    const d = document.createElement('dialog');
+    d.className = 'aviso';
+    d.setAttribute('aria-labelledby', 'aviso-t');
+    d.innerHTML = '<h2 id="aviso-t">Aviso de envios</h2><p>As compras realizadas entre os dias 20 e 31 de dezembro serão enviadas a partir de 2 de janeiro de 2027. Agradeço a compreensão e desejo boas festas.</p><form method="dialog"><button class="btn">OK</button></form>';
+    d.addEventListener('close', () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} d.remove(); });
+    document.body.appendChild(d);
+    d.showModal();
+  }
+}
