@@ -48,7 +48,7 @@ const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '
 {
   const here = document.body.dataset.page;
   const head = document.querySelector('header');
-  const links = [['index.html','Início','inicio'],['series.html','Séries','series'],['obras.html','Obras à venda','obras'],['sobre.html','Sobre','sobre']];
+  const links = [['index.html','Início','inicio'],['series.html','Séries','series'],['obras.html','Obras à venda','obras'],['sobre.html','Sobre','sobre'],['perguntas.html','Perguntas<span class="full"> frequentes</span>','perguntas']];
   if (head) head.innerHTML = `<div class="wrap">
     <a class="logo" href="index.html"><img src="img/ramo.webp" alt=""><span>Uiara Nunes<small>Original art inspired by Brazil</small></span></a>
     <nav aria-label="Principal">${links.map(([h,t,k]) => `<a href="${h}"${here===k?' aria-current="page"':''}>${t}</a>`).join('')}</nav></div>`;
