@@ -55,6 +55,7 @@ const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '
   const foot = document.querySelector('footer');
   if (foot) foot.innerHTML = `<div class="wrap">
     <div class="fbrand">Uiara Nunes</div>
+    <p><a class="flink" href="perguntas.html"${here==='perguntas'?' aria-current="page"':''}>Perguntas frequentes</a></p>
     <p>© ${new Date().getFullYear()} Uiara Nunes. Todos os direitos reservados.</p>
     <p>As obras e as imagens deste site são protegidas pela Lei de Direitos Autorais (Lei 9.610/98). A compra de uma obra original não transfere os direitos de reprodução. Para licenciamento de imagens, entre em contato${CONTATO.whatsapp ? ` pelo <a href="${esc(waLink('Olá, Uiara. Gostaria de informações sobre o licenciamento de uma imagem.'))}">WhatsApp</a>` : ' <span class="tbd">pelo WhatsApp, número a confirmar</span>'}.</p>
     <p>Contato: ${CONTATO.email ? `<a href="mailto:${esc(CONTATO.email)}">${esc(CONTATO.email)}</a>` : '<span class="tbd">e-mail a confirmar</span>'} · Uiara Nunes · CPF ${CONTATO.cpf} · ${waA('WhatsApp (84) 99461-6182', 'Olá, Uiara.')} · Florianópolis, SC · CEP 88036-205</p>

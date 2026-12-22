@@ -226,3 +226,10 @@ dialog.aviso::backdrop{background:rgba(30,28,22,.55)}
 dialog.aviso h2{font-size:clamp(30px,4vw,38px);margin:0 0 .4em}
 dialog.aviso p{margin:0 0 24px;color:var(--mute);font-size:17px}
 dialog.aviso .btn{min-width:140px}
+
+/* Perguntas frequentes */
+.faq{max-width:880px;padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,96px)}
+.faq h1{margin-bottom:.6em}
+.faq summary{min-height:60px;padding-block:12px;gap:20px;font-size:18px;line-height:1.35}
+.faq details p{max-width:42em;color:var(--ink)}
+footer .flink{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600}
