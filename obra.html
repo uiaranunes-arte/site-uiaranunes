@@ -38,8 +38,23 @@
            ${wa ? `<a class="btn alt" href="${esc(wa)}" target="_blank" rel="noopener">Informações pelo WhatsApp</a>` : '<a class="btn alt" href="#">Tirar dúvidas <span class="tbd" style="margin-left:6px">WhatsApp a confirmar</span></a>'}
          </div>
          <p class="note">Pagamento com cartão de crédito, processado com segurança pela Asaas. Frete incluído para todo o Brasil.</p>`;
+    const pintura = o.img && `<img src="img/${esc(o.img)}" alt="${esc(o.alt)}" data-zoom="${esc(o.nome)} · clique para fechar" tabindex="0">`;
+    const imagens = !o.img ? '<div class="pic"><p class="none">Foto em breve</p></div>'
+      : !o.mockup ? `<div class="pic">${pintura}<p class="hint">Clique na imagem para ampliar</p></div>`
+      : `<div class="pic gal" role="group" aria-label="Imagens da obra">
+        <div class="palco">
+          <div class="trilho">
+            <div data-legenda="Clique na imagem para ampliar">${pintura}</div>
+            <div data-legenda="Imagem ilustrativa. A obra é vendida sem moldura."><img class="cena" src="img/${esc(o.mockup)}" width="960" height="1200" alt="Aquarela ${esc(o.nome)} emoldurada sobre um aparador, ao lado de um jarro" data-zoom="Imagem ilustrativa. A obra é vendida sem moldura." tabindex="0"></div>
+          </div>
+          <button type="button" class="seta ant" aria-label="Imagem anterior">‹</button>
+          <button type="button" class="seta prox" aria-label="Próxima imagem">›</button>
+        </div>
+        <div class="pontos"><button type="button" aria-label="Ver a aquarela"></button><button type="button" aria-label="Ver a obra em um ambiente"></button></div>
+        <p class="hint" aria-live="polite"></p>
+      </div>`;
     el.innerHTML = `<div class="work">
-      <div class="pic">${o.img ? `<img src="img/${esc(o.img)}" alt="${esc(o.alt)}" data-zoom="${esc(o.nome)} · clique para fechar" tabindex="0"><p class="hint">Clique na imagem para ampliar</p>` : '<p class="none">Foto em breve</p>'}</div>
+      ${imagens}
       <div>
         <p class="label">Série ${esc(s.nome)} · número ${o.n} · ${codigo(o)}</p>
         <h1>${esc(o.nome)}</h1>
@@ -53,6 +68,7 @@
           <details><summary>Trocas e devoluções</summary><p>Devoluções podem ser solicitadas em até 7 dias após o recebimento, pelo ${waA('WhatsApp', 'Olá, Uiara. Gostaria de solicitar a devolução da aquarela ' + o.nome + ' (' + codigo(o) + ').')}. A obra deve ser devolvida nas mesmas condições em que foi entregue, na embalagem original e acompanhada do certificado. Obras que apresentarem danos causados após a entrega não serão aceitas para devolução.</p></details>
         </div>
       </div></div>`;
+    el.querySelectorAll('.gal').forEach(galeria);
     const outras = OBRAS.filter(x => x.serie === o.serie && x.id !== o.id).sort((a, b) => a.n - b.n);
     document.getElementById('mais').innerHTML = outras.length ? `<h2>Outras obras da série</h2><div class="grid" style="margin-top:24px">${outras.map(cardObra).join('')}</div>
       <div class="row" style="justify-content:center;margin-top:40px"><a class="btn alt" href="serie.html#${esc(o.serie)}">Ver a série completa</a></div>` : '';

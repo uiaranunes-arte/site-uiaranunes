@@ -241,3 +241,22 @@ nav .full{white-space:pre}
  nav .full{display:none}
 }
 @media(min-width:400px) and (max-width:760px){nav a{padding:10px 8px}}
+
+/* Página da obra: deslizar entre a aquarela e a cena ilustrativa */
+.gal .palco{position:relative;width:100%}
+.gal .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.gal .trilho::-webkit-scrollbar{display:none}
+.gal .trilho>div{flex:0 0 100%;min-width:0;display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:always}
+.work .gal img.cena{padding:0;background:none}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:28px;line-height:1;padding:0 0 4px;cursor:pointer;box-shadow:0 2px 10px rgba(43,42,34,.18)}
+.seta[hidden]{display:none}
+.seta.ant{left:8px}
+.seta.prox{right:8px}
+.pontos{display:flex;justify-content:center;margin-top:6px}
+.pontos button{width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.pontos button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute);opacity:.35}
+.pontos button[aria-current]::before{background:var(--deep);opacity:1}
+.work .gal .hint{margin-top:2px;min-height:1.5em}
+.lb .seta{top:50%;bottom:auto;padding:0 0 4px}
+.lb .seta.ant{left:12px;right:auto}
+.lb img.cena{padding:0;background:none}
