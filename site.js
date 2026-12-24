@@ -17,12 +17,12 @@ const SERIES = {
   }
 };
 const OBRAS = [
-  {id:'tucano-toco',nome:'Tucano-toco',serie:'passaros',n:1,img:'tucano-toco.jpg',preco:400,status:'vendida',alt:'Aquarela de um tucano-toco pousado num galho'},
-  {id:'arara-vermelha',nome:'Arara-vermelha',serie:'passaros',n:2,img:'arara-vermelha.jpg',preco:400,status:'vendida',alt:'Aquarela de uma arara-vermelha pousada num galho'},
-  {id:'bem-te-vi',nome:'Bem-te-vi',serie:'passaros',n:3,img:'bem-te-vi.jpg',preco:400,status:'vendida',alt:'Aquarela de um bem-te-vi de peito amarelo num galho'},
-  {id:'joao-de-barro',nome:'João-de-barro',serie:'passaros',n:4,img:'joao-de-barro.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/5k205x0gzf5l2sk4',alt:'Aquarela de dois joões-de-barro no ninho de barro'},
-  {id:'beija-flor-tesoura',nome:'Beija-flor-tesoura',serie:'passaros',n:5,img:'beija-flor-tesoura.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/4zfcv0d6w4l5bhd1',alt:'Aquarela de um beija-flor-tesoura roxo e verde num galho com folha'},
-  {id:'sabia-laranjeira',nome:'Sabiá-laranjeira',serie:'passaros',n:6,img:'sabia-laranjeira.jpg',preco:400,status:'vendida',alt:'Aquarela de um sabiá-laranjeira num galho'}
+  {id:'tucano-toco',nome:'Tucano-toco',serie:'passaros',n:1,img:'tucano-toco.jpg',mockup:'mockup-tucano-toco.jpg',preco:400,status:'vendida',alt:'Aquarela de um tucano-toco pousado num galho'},
+  {id:'arara-vermelha',nome:'Arara-vermelha',serie:'passaros',n:2,img:'arara-vermelha.jpg',mockup:'mockup-arara-vermelha.jpg',preco:400,status:'vendida',alt:'Aquarela de uma arara-vermelha pousada num galho'},
+  {id:'bem-te-vi',nome:'Bem-te-vi',serie:'passaros',n:3,img:'bem-te-vi.jpg',mockup:'mockup-bem-te-vi.jpg',preco:400,status:'vendida',alt:'Aquarela de um bem-te-vi de peito amarelo num galho'},
+  {id:'joao-de-barro',nome:'João-de-barro',serie:'passaros',n:4,img:'joao-de-barro.jpg',mockup:'mockup-joao-de-barro.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/5k205x0gzf5l2sk4',alt:'Aquarela de dois joões-de-barro no ninho de barro'},
+  {id:'beija-flor-tesoura',nome:'Beija-flor-tesoura',serie:'passaros',n:5,img:'beija-flor-tesoura.jpg',mockup:'mockup-beija-flor-tesoura.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/4zfcv0d6w4l5bhd1',alt:'Aquarela de um beija-flor-tesoura roxo e verde num galho com folha'},
+  {id:'sabia-laranjeira',nome:'Sabiá-laranjeira',serie:'passaros',n:6,img:'sabia-laranjeira.jpg',mockup:'mockup-sabia-laranjeira.jpg',preco:400,status:'vendida',alt:'Aquarela de um sabiá-laranjeira num galho'}
 ];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -62,31 +62,75 @@ const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '
   </div>`;
 }
 
-// Janela suspensa: qualquer imagem com data-zoom abre ampliada
+// Janela suspensa: qualquer imagem com data-zoom abre ampliada.
+// Nas imagens de uma mesma galeria (.gal), dá para deslizar ou usar as setas.
 {
   const lb = document.createElement('div');
   lb.className = 'lb';
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
-  lb.innerHTML = '<img alt=""><button type="button" aria-label="Fechar">×</button><p></p>';
+  lb.setAttribute('aria-label', 'Imagem ampliada');
+  lb.innerHTML = '<img alt=""><button type="button" class="fechar" aria-label="Fechar">×</button><button type="button" class="seta ant" aria-label="Imagem anterior">‹</button><button type="button" class="seta prox" aria-label="Próxima imagem">›</button><p></p>';
   document.body.appendChild(lb);
-  const im = lb.querySelector('img'), cap = lb.querySelector('p'), x = lb.querySelector('button');
-  let back = null;
-  const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; back?.focus?.(); };
+  const im = lb.querySelector('img'), cap = lb.querySelector('p'), x = lb.querySelector('.fechar');
+  const ant = lb.querySelector('.ant'), prox = lb.querySelector('.prox');
+  let back = null, lista = [], n = 0, toque = null;
+  const show = k => {
+    n = Math.max(0, Math.min(lista.length - 1, k));
+    const t = lista[n];
+    im.src = t.currentSrc || t.src; im.alt = t.alt; cap.textContent = t.dataset.zoom || '';
+    im.classList.toggle('cena', t.classList.contains('cena'));
+    ant.hidden = n === 0; prox.hidden = n === lista.length - 1;
+  };
+  const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; back?.focus?.({preventScroll: true}); };
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-zoom]');
     if (!t) return;
     e.preventDefault();
     back = t;
-    im.src = t.currentSrc || t.src; im.alt = t.alt; cap.textContent = t.dataset.zoom || '';
+    const g = t.closest('.gal');
+    lista = g ? [...g.querySelectorAll('[data-zoom]')] : [t];
+    show(lista.indexOf(t));
     lb.classList.add('on'); document.body.style.overflow = 'hidden'; x.focus();
   });
+  ant.addEventListener('click', e => { e.stopPropagation(); show(n - 1); });
+  prox.addEventListener('click', e => { e.stopPropagation(); show(n + 1); });
   lb.addEventListener('click', close);
+  lb.addEventListener('touchstart', e => { toque = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive: true});
+  lb.addEventListener('touchend', e => {
+    if (toque === null) return;
+    const d = e.changedTouches[0].clientX - toque;
+    toque = null;
+    if (Math.abs(d) > 40) { e.preventDefault(); show(n + (d < 0 ? 1 : -1)); }
+  });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && lb.classList.contains('on')) close();
+    const on = lb.classList.contains('on');
+    if (e.key === 'Escape' && on) close();
+    if (e.key === 'ArrowLeft' && on) show(n - 1);
+    if (e.key === 'ArrowRight' && on) show(n + 1);
     if (e.key === 'Enter' && e.target.matches?.('[data-zoom]')) e.target.click();
   });
 }
+
+// Galeria da obra: a aquarela e a cena ilustrativa, lado a lado, com setas e pontos
+const galeria = g => {
+  const trilho = g.querySelector('.trilho'), slides = [...trilho.children], pontos = [...g.querySelectorAll('.pontos button')];
+  const ant = g.querySelector('.ant'), prox = g.querySelector('.prox'), leg = g.querySelector('.hint');
+  const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const ir = k => trilho.scrollTo({left: k * trilho.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  const marca = () => {
+    const k = atual();
+    pontos.forEach((p, i) => i === k ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
+    slides.forEach((s, i) => { s.inert = i !== k; });
+    ant.hidden = k === 0; prox.hidden = k === slides.length - 1;
+    leg.textContent = slides[k].dataset.legenda;
+  };
+  ant.addEventListener('click', () => ir(atual() - 1));
+  prox.addEventListener('click', () => ir(atual() + 1));
+  pontos.forEach((p, i) => p.addEventListener('click', () => ir(i)));
+  trilho.addEventListener('scroll', marca, {passive: true});
+  marca();
+};
 
 // Desativa o menu "Salvar imagem" do botão direito nas obras (só dificulta, não impede)
 document.addEventListener('contextmenu', e => { if (e.target.closest('.pic, .art, .lb, .scard')) e.preventDefault(); });
