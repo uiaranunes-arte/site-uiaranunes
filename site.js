@@ -1,10 +1,13 @@
 // Site em dois idiomas: as páginas em português ficam na raiz e as em inglês em /en/, com os mesmos nomes de arquivo.
 // t('texto em português', 'texto em inglês') devolve o texto do idioma da página. Ao mudar um, mude também o outro.
 const EN = document.documentElement.lang === 'en';
-const RAIZ = EN ? '../' : '';
+// BASE leva à pasta do idioma (nas páginas de obras e séries é '../'); RAIZ leva à pasta principal, onde estão img/ e style.css
+const BASE = document.documentElement.dataset.base || '';
+const RAIZ = BASE + (EN ? '../' : '');
 const t = (pt, en) => EN ? en : pt;
 
 // Dados das obras (vêm da planilha "Aquarelas - link Asaas"). Para marcar como vendida, troque status para 'vendida'.
+// Depois de mudar obras ou séries, rode "node ferramentas/gerar.js": ele refaz a página de cada uma e o sitemap.xml.
 const CONTATO = {
   whatsapp: '5584994616182',
   email: 'uiaranunes@gmail.com',
@@ -16,24 +19,26 @@ const DESTAQUE = 'tucano-toco';
 const SERIES = {
   passaros: {
     nome: 'Pássaros brasileiros',
+    slug: 'passaros-brasileiros', // nome do arquivo da página
     total: 12,
     capa: 'arara-vermelha.jpg', // capa definida na planilha
     resumo: 'Doze aves presentes no cotidiano de quem vive no Brasil, do joão-de-barro ao sabiá-laranjeira.',
     texto: 'Esta série de aquarelas é dedicada a 12 aves brasileiras. Antes de escolher cada uma, observei quais pássaros estavam mais presentes no nosso cotidiano, mesmo em regiões diferentes, ou eram frequentemente associados ao Brasil. Identifiquei e pesquisei o que as distingue: do trabalho duro e do companheirismo do joão-de-barro ao canto regional do sabiá-laranjeira. Cada pássaro merece ser conhecido para além de suas cores, e sua imagem em aquarela convida você a contemplá-lo e ir além.',
     en: {
       nome: 'Brazilian Birds',
+      slug: 'brazilian-birds',
       resumo: 'Twelve birds that are part of everyday life in Brazil, from the rufous hornero to the rufous-bellied thrush.',
       texto: 'This watercolor series is dedicated to 12 Brazilian birds. Before choosing each one, I observed which birds were most present in our everyday lives, even across different regions, or were most often associated with Brazil. I identified and researched what sets them apart: from the hard work and companionship of the rufous hornero to the regional song of the rufous-bellied thrush. Each bird deserves to be known beyond its colors, and its image in watercolor invites you to contemplate it and to look further.'
     }
   }
 };
 const OBRAS = [
-  {id:'tucano-toco',nome:'Tucano-toco',serie:'passaros',n:1,img:'tucano-toco.jpg',mockup:'mockup-tucano-toco.jpg',preco:400,status:'vendida',alt:'Aquarela de um tucano-toco pousado num galho',en:{nome:'Toco Toucan',alt:'Watercolor of a toco toucan perched on a branch'}},
-  {id:'arara-vermelha',nome:'Arara-vermelha',serie:'passaros',n:2,img:'arara-vermelha.jpg',mockup:'mockup-arara-vermelha.jpg',preco:400,status:'vendida',alt:'Aquarela de uma arara-vermelha pousada num galho',en:{nome:'Scarlet Macaw',alt:'Watercolor of a scarlet macaw perched on a branch'}},
-  {id:'bem-te-vi',nome:'Bem-te-vi',serie:'passaros',n:3,img:'bem-te-vi.jpg',mockup:'mockup-bem-te-vi.jpg',preco:400,status:'vendida',alt:'Aquarela de um bem-te-vi de peito amarelo num galho',en:{nome:'Great Kiskadee',alt:'Watercolor of a yellow-breasted great kiskadee on a branch'}},
-  {id:'joao-de-barro',nome:'João-de-barro',serie:'passaros',n:4,img:'joao-de-barro.jpg',mockup:'mockup-joao-de-barro.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/5k205x0gzf5l2sk4',alt:'Aquarela de dois joões-de-barro no ninho de barro',en:{nome:'Rufous Hornero',alt:'Watercolor of two rufous horneros at their clay nest'}},
-  {id:'beija-flor-tesoura',nome:'Beija-flor-tesoura',serie:'passaros',n:5,img:'beija-flor-tesoura.jpg',mockup:'mockup-beija-flor-tesoura.jpg',preco:400,status:'vendida',alt:'Aquarela de um beija-flor-tesoura roxo e verde num galho com folha',en:{nome:'Swallow-tailed Hummingbird',alt:'Watercolor of a purple and green swallow-tailed hummingbird on a branch with a leaf'}},
-  {id:'sabia-laranjeira',nome:'Sabiá-laranjeira',serie:'passaros',n:6,img:'sabia-laranjeira.jpg',mockup:'mockup-sabia-laranjeira.jpg',preco:400,status:'vendida',alt:'Aquarela de um sabiá-laranjeira num galho',en:{nome:'Rufous-bellied Thrush',alt:'Watercolor of a rufous-bellied thrush on a branch'}}
+  {id:'tucano-toco',nome:'Tucano-toco',serie:'passaros',n:1,img:'tucano-toco.jpg',mockup:'mockup-tucano-toco.jpg',preco:400,status:'vendida',alt:'Aquarela de um tucano-toco pousado num galho',en:{nome:'Toco Toucan',slug:'toco-toucan',alt:'Watercolor of a toco toucan perched on a branch'}},
+  {id:'arara-vermelha',nome:'Arara-vermelha',serie:'passaros',n:2,img:'arara-vermelha.jpg',mockup:'mockup-arara-vermelha.jpg',preco:400,status:'vendida',alt:'Aquarela de uma arara-vermelha pousada num galho',en:{nome:'Scarlet Macaw',slug:'scarlet-macaw',alt:'Watercolor of a scarlet macaw perched on a branch'}},
+  {id:'bem-te-vi',nome:'Bem-te-vi',serie:'passaros',n:3,img:'bem-te-vi.jpg',mockup:'mockup-bem-te-vi.jpg',preco:400,status:'vendida',alt:'Aquarela de um bem-te-vi de peito amarelo num galho',en:{nome:'Great Kiskadee',slug:'great-kiskadee',alt:'Watercolor of a yellow-breasted great kiskadee on a branch'}},
+  {id:'joao-de-barro',nome:'João-de-barro',serie:'passaros',n:4,img:'joao-de-barro.jpg',mockup:'mockup-joao-de-barro.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/5k205x0gzf5l2sk4',alt:'Aquarela de dois joões-de-barro no ninho de barro',en:{nome:'Rufous Hornero',slug:'rufous-hornero',alt:'Watercolor of two rufous horneros at their clay nest'}},
+  {id:'beija-flor-tesoura',nome:'Beija-flor-tesoura',serie:'passaros',n:5,img:'beija-flor-tesoura.jpg',mockup:'mockup-beija-flor-tesoura.jpg',preco:400,status:'vendida',alt:'Aquarela de um beija-flor-tesoura roxo e verde num galho com folha',en:{nome:'Swallow-tailed Hummingbird',slug:'swallow-tailed-hummingbird',alt:'Watercolor of a purple and green swallow-tailed hummingbird on a branch with a leaf'}},
+  {id:'sabia-laranjeira',nome:'Sabiá-laranjeira',serie:'passaros',n:6,img:'sabia-laranjeira.jpg',mockup:'mockup-sabia-laranjeira.jpg',preco:400,status:'vendida',alt:'Aquarela de um sabiá-laranjeira num galho',en:{nome:'Rufous-bellied Thrush',slug:'rufous-bellied-thrush',alt:'Watercolor of a rufous-bellied thrush on a branch'}}
 ];
 
 // Nas páginas em inglês, usa os textos de "en" e guarda o nome original em nomePt
@@ -42,9 +47,11 @@ if (EN) [...Object.values(SERIES), ...OBRAS].forEach(x => { x.nomePt = x.nome; O
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
 const codigo = o => 'PAS-' + String(o.n).padStart(2, '0');
+// Endereço da página de uma obra ou série
+const pagina = x => BASE + t('aquarelas/', 'watercolors/') + (x.slug || x.id) + '.html';
 const vendida = o => o.status === 'vendida';
 const cardObra = o => `
-      <a class="card${vendida(o) ? ' sold' : ''}" href="obra.html#${esc(o.id)}">
+      <a class="card${vendida(o) ? ' sold' : ''}" href="${esc(pagina(o))}">
         <div class="pic">${o.img ? `<img src="${RAIZ}img/${esc(o.img)}" alt="${esc(o.alt)}" loading="lazy">` : `<span class="none">${t('Foto em breve', 'Photo coming soon')}</span>`}</div>
         <h2>${esc(o.nome)}</h2>
         <div class="meta">${t('Aquarela sobre papel 100% algodão', 'Watercolor on 100% cotton paper')} · <span style="white-space:nowrap">24 × 32 cm</span></div>
@@ -52,31 +59,35 @@ const cardObra = o => `
       </a>`;
 const cardSerie = (id, s) => {
   const n = OBRAS.filter(o => o.serie === id).length, d = OBRAS.filter(o => o.serie === id && !vendida(o)).length;
-  return `<a class="scard" href="serie.html#${esc(id)}">
+  return `<a class="scard" href="${esc(pagina(s))}">
     <div class="pic"><img src="${RAIZ}img/${esc(s.capa)}" alt="" loading="lazy"></div>
     <div><p class="label">${t(`${n} de ${s.total} obras pintadas`, `${n} of ${s.total} works painted`)} · ${d} ${t(d === 1 ? 'disponível' : 'disponíveis', 'available')}</p><h3>${esc(s.nome)}</h3><p class="meta">${esc(s.resumo)}</p><span class="more">${t('Ver a série', 'View series')} →</span></div></a>`;
 };
 const waA = (txt, msg) => `<a href="${esc(waLink(msg))}" target="_blank" rel="noopener">${txt}</a>`;
 const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '?text=' + encodeURIComponent(txt) : '';
 
+// === FIM DOS DADOS === (ferramentas/gerar.js usa tudo o que está acima desta linha)
+
 {
   const here = document.body.dataset.page;
   const head = document.querySelector('header');
   const links = [['index.html',t('Início','Home'),'inicio'],['series.html',t('Séries','Series'),'series'],['obras.html',t('Obras à venda','Works for sale'),'obras'],['sobre.html',t('Sobre','About'),'sobre'],['perguntas.html',t('Perguntas<span class="full"> frequentes</span>','FAQ'),'perguntas']];
   const arquivo = location.pathname.split('/').pop() || 'index.html';
-  const pagina = /\.html$/.test(arquivo) ? arquivo : 'index.html';
+  const atual = /\.html$/.test(arquivo) ? arquivo : 'index.html';
+  // Nas páginas de obras e séries o nome do arquivo muda com o idioma: o endereço da outra versão vem em data-outro
+  const outro = document.body.dataset.outro, mesma = outro ? arquivo : atual;
   if (head) head.innerHTML = `<div class="wrap">
-    <a class="logo" href="index.html"><img src="${RAIZ}img/ramo.webp" alt=""><span>Uiara Nunes<small>${t('Arte original inspirada no Brasil', 'Original art inspired by Brazil')}</small></span></a>
-    <nav aria-label="${t('Principal', 'Main')}">${links.map(([h,t,k]) => `<a href="${h}"${here===k?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-    <div class="idiomas" role="group" aria-label="${t('Idioma', 'Language')}"><a data-base="${RAIZ}${pagina}" lang="pt-BR" hreflang="pt-BR" aria-label="Português"${EN ? '' : ' aria-current="true"'}>PT</a><a data-base="${EN ? '' : 'en/'}${pagina}" lang="en" hreflang="en" aria-label="English"${EN ? ' aria-current="true"' : ''}>EN</a></div></div>`;
-  // O botão PT | EN leva à mesma página no outro idioma, mantendo a obra ou a série aberta
+    <a class="logo" href="${BASE}index.html"><img src="${RAIZ}img/ramo.webp" alt=""><span>Uiara Nunes<small>${t('Arte original inspirada no Brasil', 'Original art inspired by Brazil')}</small></span></a>
+    <nav aria-label="${t('Principal', 'Main')}">${links.map(([h,t,k]) => `<a href="${BASE}${h}"${here===k?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
+    <div class="idiomas" role="group" aria-label="${t('Idioma', 'Language')}"><a data-base="${EN ? outro || RAIZ + atual : mesma}" lang="pt-BR" hreflang="pt-BR" aria-label="Português"${EN ? '' : ' aria-current="true"'}>PT</a><a data-base="${EN ? mesma : outro || 'en/' + atual}" lang="en" hreflang="en" aria-label="English"${EN ? ' aria-current="true"' : ''}>EN</a></div></div>`;
+  // O botão PT | EN leva à mesma página no outro idioma
   const idiomas = () => document.querySelectorAll('.idiomas a').forEach(a => { a.href = a.dataset.base + location.hash; });
   addEventListener('hashchange', idiomas);
   idiomas();
   const foot = document.querySelector('footer');
   if (foot) foot.innerHTML = `<div class="wrap">
     <div class="fbrand">Uiara Nunes</div>
-    <p><a class="flink" href="perguntas.html"${here==='perguntas'?' aria-current="page"':''}>${t('Perguntas frequentes', 'Frequently asked questions')}</a></p>
+    <p><a class="flink" href="${BASE}perguntas.html"${here==='perguntas'?' aria-current="page"':''}>${t('Perguntas frequentes', 'Frequently asked questions')}</a></p>
     <p>© ${new Date().getFullYear()} Uiara Nunes. ${t('Todos os direitos reservados.', 'All rights reserved.')}</p>
     <p>${t('As obras e as imagens deste site são protegidas pela Lei de Direitos Autorais (Lei 9.610/98). A compra de uma obra original não transfere os direitos de reprodução. Para licenciamento de imagens, entre em contato pelo', 'The works and images on this website are protected by the Brazilian Copyright Law (Law 9.610/98). The purchase of an original work does not transfer reproduction rights. For image licensing, please get in touch via')} <a href="${esc(waLink(t('Olá, Uiara. Gostaria de informações sobre o licenciamento de uma imagem.', 'Hello, Uiara. I would like information about licensing an image.')))}">WhatsApp</a>.</p>
     <p>${t('Contato', 'Contact')}: <a href="mailto:${esc(CONTATO.email)}">${esc(CONTATO.email)}</a> · Uiara Nunes · CPF ${CONTATO.cpf} · ${waA(t('WhatsApp (84) 99461-6182', 'WhatsApp +55 84 99461-6182'), t('Olá, Uiara.', 'Hello, Uiara.'))} · Florianópolis, SC${t(' · CEP 88036-205', ', 88036-205, Brazil')}</p>
@@ -152,6 +163,7 @@ const galeria = g => {
   trilho.addEventListener('scroll', marca, {passive: true});
   marca();
 };
+document.querySelectorAll('.gal').forEach(galeria);
 
 // Desativa o menu "Salvar imagem" do botão direito nas obras (só dificulta, não impede)
 document.addEventListener('contextmenu', e => { if (e.target.closest('.pic, .art, .lb, .scard')) e.preventDefault(); });

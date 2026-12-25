@@ -59,3 +59,5 @@ Disallow: /
 # Buscadores comuns (Google, Bing) continuam podendo indexar o site
 User-agent: *
 Allow: /
+
+Sitemap: https://uiaranunes.com.br/sitemap.xml
