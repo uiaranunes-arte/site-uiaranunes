@@ -46,7 +46,6 @@ if (EN) [...Object.values(SERIES), ...OBRAS].forEach(x => { x.nomePt = x.nome; O
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
-const codigo = o => 'PAS-' + String(o.n).padStart(2, '0');
 // Endereço da página de uma obra ou série
 const pagina = x => BASE + t('aquarelas/', 'watercolors/') + (x.slug || x.id) + '.html';
 const vendida = o => o.status === 'vendida';
