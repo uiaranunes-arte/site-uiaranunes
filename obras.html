@@ -6,6 +6,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="pt-BR" href="https://uiaranunes.com.br/obras.html">
+<link rel="alternate" hreflang="en" href="https://uiaranunes.com.br/en/obras.html">
+<link rel="alternate" hreflang="x-default" href="https://uiaranunes.com.br/obras.html">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
@@ -45,26 +48,6 @@
 </main>
 <footer></footer>
 <script src="site.js"></script>
-<script>
-{
-  const st = {serie: 'todas', disp: false, ordem: 'serie'};
-  const chips = [['todas', 'Todas'], ...Object.entries(SERIES).map(([k, s]) => [k, s.nome])];
-  const elC = document.getElementById('chips');
-  const draw = () => {
-    elC.hidden = chips.length < 3;
-    elC.innerHTML = chips.map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${st.serie === k}">${esc(n)}</button>`).join('');
-    let l = OBRAS.filter(o => (st.serie === 'todas' || o.serie === st.serie) && (!st.disp || !vendida(o)));
-    if (st.ordem === 'nome') l.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
-    else if (st.ordem === 'disp') l.sort((a, b) => vendida(a) - vendida(b) || a.n - b.n);
-    else l.sort((a, b) => a.n - b.n);
-    document.getElementById('total').textContent = l.length + (l.length === 1 ? ' obra' : ' obras');
-    document.getElementById('grid').innerHTML = l.length ? l.map(cardObra).join('') : '<p class="empty">Nenhuma obra com esses filtros.</p>';
-  };
-  elC.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.serie = b.dataset.k; draw(); } });
-  document.getElementById('disp').addEventListener('change', e => { st.disp = e.target.checked; draw(); });
-  document.getElementById('ordem').addEventListener('change', e => { st.ordem = e.target.value; draw(); });
-  draw();
-}
-</script>
+<script src="obras.js"></script>
 </body>
 </html>

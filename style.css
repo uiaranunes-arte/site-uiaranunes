@@ -260,3 +260,15 @@ nav .full{white-space:pre}
 .lb .seta{top:50%;bottom:auto;padding:0 0 4px}
 .lb .seta.ant{left:12px;right:auto}
 .lb img.cena{padding:0;background:none}
+
+/* Botão de idioma PT | EN */
+.idiomas{display:flex;align-items:center;font-size:15px;font-weight:600}
+.idiomas a{display:grid;place-items:center;min-width:40px;min-height:44px;color:var(--mute);text-decoration:none}
+.idiomas a+a{border-left:1px solid var(--line)}
+.idiomas a[aria-current]{color:var(--acc);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media(min-width:761px){header nav{margin-left:auto}}
+@media(max-width:760px){header .wrap{gap:0 8px;padding-block:8px 2px}.idiomas{order:1}header nav{order:2;width:100%}.idiomas a{min-width:36px}}
+/* Celular: nome e idioma na mesma linha, menu na linha de baixo */
+@media(max-width:460px){.logo{font-size:20px;gap:8px;line-height:1.25}.logo img{height:28px}.logo small{max-width:15em;line-height:1.25;letter-spacing:.12em}}
+@media(max-width:350px){.logo{font-size:17px;gap:6px}.logo img{height:22px}.logo small{font-size:9px;letter-spacing:.08em}nav a{font-size:13px;padding-inline:4px}}
+.original{color:var(--mute);margin:-.6em 0 1em}

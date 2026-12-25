@@ -7,6 +7,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="pt-BR" href="https://uiaranunes.com.br/">
+<link rel="alternate" hreflang="en" href="https://uiaranunes.com.br/en/">
+<link rel="alternate" hreflang="x-default" href="https://uiaranunes.com.br/">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
@@ -68,17 +71,6 @@
 </main>
 <footer></footer>
 <script src="site.js"></script>
-<script>
-{
-  const d = OBRAS.filter(o => !vendida(o) && o.img);
-  const f = OBRAS.find(o => o.id === DESTAQUE) || d[0];
-  document.getElementById('destaque').innerHTML = `<a class="art" href="obra.html#${esc(f.id)}"><img src="img/${esc(f.img)}" alt="${esc(f.alt)}"></a>
-    <div class="cap"><span><b>${esc(f.nome)}</b> · Série ${esc(SERIES[f.serie].nome)}</span><span>${vendida(f) ? '<a href="obras.html">Ver obras disponíveis</a>' : brl(f.preco) + ' · disponível'}</span></div>`;
-  document.getElementById('series').innerHTML = Object.entries(SERIES).map(([id, s]) => cardSerie(id, s)).join('');
-  document.getElementById('disp').innerHTML = d.map(cardObra).join('');
-  const so = [['Instagram', CONTATO.instagram], ['WhatsApp', waLink('Olá, Uiara.')], ['E-mail', CONTATO.email && 'mailto:' + CONTATO.email]];
-  document.getElementById('social').innerHTML = so.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('');
-}
-</script>
+<script src="inicio.js"></script>
 </body>
 </html>
