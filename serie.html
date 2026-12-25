@@ -6,6 +6,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="pt-BR" href="https://uiaranunes.com.br/serie.html">
+<link rel="alternate" hreflang="en" href="https://uiaranunes.com.br/en/serie.html">
+<link rel="alternate" hreflang="x-default" href="https://uiaranunes.com.br/serie.html">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
@@ -24,27 +27,6 @@
 </main>
 <footer></footer>
 <script src="site.js"></script>
-<script>
-{
-  let disp = false;
-  const draw = () => {
-    const id = location.hash.slice(1) || Object.keys(SERIES)[0], s = SERIES[id];
-    if (!s) { document.getElementById('serie').innerHTML = '<p class="empty">Série não encontrada. <a href="series.html">Ver todas as séries</a>.</p>'; return; }
-    document.title = 'Série ' + s.nome + ' · Uiara Nunes';
-    const todas = OBRAS.filter(o => o.serie === id).sort((a, b) => a.n - b.n);
-    const d = todas.filter(o => !vendida(o)).length;
-    document.getElementById('serie').innerHTML = `<div class="shead">
-      <div><p class="label">Série</p><h1>${esc(s.nome)}</h1><p>${esc(s.texto)}</p></div>
-      <div><p class="label" style="margin:0">${todas.length} de ${s.total} aves pintadas · ${d} ${d === 1 ? "disponível" : "disponíveis"}</p>
-        <div class="bar"><i style="width:${Math.round(todas.length / s.total * 100)}%"></i></div></div></div>`;
-    const l = todas.filter(o => !disp || !vendida(o));
-    document.getElementById('total').textContent = l.length + (l.length === 1 ? ' obra' : ' obras');
-    document.getElementById('grid').innerHTML = l.length ? l.map(cardObra).join('') : '<p class="empty">Nenhuma obra disponível nesta série no momento.</p>';
-  };
-  document.getElementById('disp').addEventListener('change', e => { disp = e.target.checked; draw(); });
-  addEventListener('hashchange', draw);
-  draw();
-}
-</script>
+<script src="serie.js"></script>
 </body>
 </html>
