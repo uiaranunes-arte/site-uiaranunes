@@ -66,7 +66,7 @@ const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '
   const arquivo = location.pathname.split('/').pop() || 'index.html';
   const pagina = /\.html$/.test(arquivo) ? arquivo : 'index.html';
   if (head) head.innerHTML = `<div class="wrap">
-    <a class="logo" href="index.html"><img src="${RAIZ}img/ramo.webp" alt=""><span>Uiara Nunes<small>Original art inspired by Brazil</small></span></a>
+    <a class="logo" href="index.html"><img src="${RAIZ}img/ramo.webp" alt=""><span>Uiara Nunes<small>${t('Arte original inspirada no Brasil', 'Original art inspired by Brazil')}</small></span></a>
     <nav aria-label="${t('Principal', 'Main')}">${links.map(([h,t,k]) => `<a href="${h}"${here===k?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
     <div class="idiomas" role="group" aria-label="${t('Idioma', 'Language')}"><a data-base="${RAIZ}${pagina}" lang="pt-BR" hreflang="pt-BR" aria-label="Português"${EN ? '' : ' aria-current="true"'}>PT</a><a data-base="${EN ? '' : 'en/'}${pagina}" lang="en" hreflang="en" aria-label="English"${EN ? ' aria-current="true"' : ''}>EN</a></div></div>`;
   // O botão PT | EN leva à mesma página no outro idioma, mantendo a obra ou a série aberta
