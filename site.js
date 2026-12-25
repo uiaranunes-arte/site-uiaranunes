@@ -21,7 +21,7 @@ const OBRAS = [
   {id:'arara-vermelha',nome:'Arara-vermelha',serie:'passaros',n:2,img:'arara-vermelha.jpg',mockup:'mockup-arara-vermelha.jpg',preco:400,status:'vendida',alt:'Aquarela de uma arara-vermelha pousada num galho'},
   {id:'bem-te-vi',nome:'Bem-te-vi',serie:'passaros',n:3,img:'bem-te-vi.jpg',mockup:'mockup-bem-te-vi.jpg',preco:400,status:'vendida',alt:'Aquarela de um bem-te-vi de peito amarelo num galho'},
   {id:'joao-de-barro',nome:'João-de-barro',serie:'passaros',n:4,img:'joao-de-barro.jpg',mockup:'mockup-joao-de-barro.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/5k205x0gzf5l2sk4',alt:'Aquarela de dois joões-de-barro no ninho de barro'},
-  {id:'beija-flor-tesoura',nome:'Beija-flor-tesoura',serie:'passaros',n:5,img:'beija-flor-tesoura.jpg',mockup:'mockup-beija-flor-tesoura.jpg',preco:400,status:'disponivel',cartao:'https://www.asaas.com/000/c/4zfcv0d6w4l5bhd1',alt:'Aquarela de um beija-flor-tesoura roxo e verde num galho com folha'},
+  {id:'beija-flor-tesoura',nome:'Beija-flor-tesoura',serie:'passaros',n:5,img:'beija-flor-tesoura.jpg',mockup:'mockup-beija-flor-tesoura.jpg',preco:400,status:'vendida',alt:'Aquarela de um beija-flor-tesoura roxo e verde num galho com folha'},
   {id:'sabia-laranjeira',nome:'Sabiá-laranjeira',serie:'passaros',n:6,img:'sabia-laranjeira.jpg',mockup:'mockup-sabia-laranjeira.jpg',preco:400,status:'vendida',alt:'Aquarela de um sabiá-laranjeira num galho'}
 ];
 
@@ -40,7 +40,7 @@ const cardSerie = (id, s) => {
   const n = OBRAS.filter(o => o.serie === id).length, d = OBRAS.filter(o => o.serie === id && !vendida(o)).length;
   return `<a class="scard" href="serie.html#${esc(id)}">
     <div class="pic"><img src="img/${esc(s.capa)}" alt="" loading="lazy"></div>
-    <div><p class="label">${n} de ${s.total} obras pintadas · ${d} disponíveis</p><h3>${esc(s.nome)}</h3><p class="meta">${esc(s.resumo)}</p><span class="more">Ver a série →</span></div></a>`;
+    <div><p class="label">${n} de ${s.total} obras pintadas · ${d} ${d === 1 ? "disponível" : "disponíveis"}</p><h3>${esc(s.nome)}</h3><p class="meta">${esc(s.resumo)}</p><span class="more">Ver a série →</span></div></a>`;
 };
 const waA = (txt, msg) => `<a href="${esc(waLink(msg))}" target="_blank" rel="noopener">${txt}</a>`;
 const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '?text=' + encodeURIComponent(txt) : '';

@@ -35,7 +35,7 @@
     const d = todas.filter(o => !vendida(o)).length;
     document.getElementById('serie').innerHTML = `<div class="shead">
       <div><p class="label">Série</p><h1>${esc(s.nome)}</h1><p>${esc(s.texto)}</p></div>
-      <div><p class="label" style="margin:0">${todas.length} de ${s.total} aves pintadas · ${d} disponíveis</p>
+      <div><p class="label" style="margin:0">${todas.length} de ${s.total} aves pintadas · ${d} ${d === 1 ? "disponível" : "disponíveis"}</p>
         <div class="bar"><i style="width:${Math.round(todas.length / s.total * 100)}%"></i></div></div></div>`;
     const l = todas.filter(o => !disp || !vendida(o));
     document.getElementById('total').textContent = l.length + (l.length === 1 ? ' obra' : ' obras');
