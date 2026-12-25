@@ -15,7 +15,7 @@ const descricaoSerie = s => t('Série de aquarelas originais de Uiara Nunes. ', 
 const dadosObra = (o, url) => ({
   '@context': 'https://schema.org',
   '@type': vendida(o) ? 'VisualArtwork' : ['VisualArtwork', 'Product'],
-  name: o.nome, description: descricaoObra(o), url, image: SITE + 'img/' + o.img, sku: vendida(o) ? undefined : codigo(o),
+  name: o.nome, description: descricaoObra(o), url, image: SITE + 'img/' + o.img,
   artform: t('Pintura', 'Painting'), artMedium: t('Aquarela', 'Watercolor'), artworkSurface: t('Papel 100% algodão', '100% cotton paper'),
   creator: {'@type': 'Person', name: 'Uiara Nunes', url: SITE},
   offers: vendida(o) ? undefined : {'@type': 'Offer', price: o.preco, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url}
@@ -60,7 +60,7 @@ ${corpo}
 
 const corpoObra = o => {
   const s = SERIES[o.serie];
-  const wa = waLink(t('Olá, Uiara. Gostaria de informações sobre a aquarela ', 'Hello, Uiara. I would like information about the watercolor ') + o.nome + ' (' + codigo(o) + ').');
+  const wa = waLink(t('Olá, Uiara. Gostaria de informações sobre a aquarela ', 'Hello, Uiara. I would like information about the watercolor ') + o.nome + '.');
   const compra = vendida(o)
     ? `<span class="tag">${t('Vendida', 'Sold')}</span><p class="note">${t('Esta obra foi vendida. Consulte as', 'This artwork has been sold. Please see the')} <a href="${BASE}obras.html">${t('obras disponíveis', 'available works')}</a>.</p>`
     : `<div class="price">${brl(o.preco)}</div>
@@ -90,7 +90,7 @@ const corpoObra = o => {
   <div id="obra"><div class="work">
     ${imagens}
     <div>
-      <p class="label">${t(`Série ${esc(s.nome)} · número ${o.n}`, `Series: ${esc(s.nome)} · number ${o.n}`)} · ${codigo(o)}</p>
+      <p class="label">${t(`Série ${esc(s.nome)} · número ${o.n}`, `Series: ${esc(s.nome)} · number ${o.n}`)}</p>
       <h1>${esc(o.nome)}</h1>${EN ? `<p class="original">Original title: <i lang="pt-BR">${esc(o.nomePt)}</i></p>` : ''}
       <p>${t('Aquarela original sobre papel 100% algodão, 24 × 32 cm, sem moldura. É acompanhada de um certificado de autenticidade.', 'Original watercolor on 100% cotton paper, 24 × 32 cm (9.4 × 12.6 in), unframed. It comes with a certificate of authenticity.')}</p>
       ${compra}
@@ -99,7 +99,7 @@ const corpoObra = o => {
         <details><summary>${t('Certificado de autenticidade', 'Certificate of authenticity')}</summary><p>${t('Toda obra é acompanhada de um certificado de autenticidade.', 'Every artwork comes with a certificate of authenticity.')}</p></details>
         <details><summary>${t('Aquisição de mais de uma obra', 'Purchasing more than one artwork')}</summary><p>${t('Para a aquisição de mais de uma obra, consulte condições especiais pelo', 'To purchase more than one artwork, please inquire about special terms via')} ${waA('WhatsApp', t('Olá, Uiara. Gostaria de consultar condições para adquirir mais de uma obra.', 'Hello, Uiara. I would like to ask about terms for purchasing more than one artwork.'))}.</p></details>
         <details><summary>${t('Sobre a série', 'About the series')}</summary><p>${esc(s.texto)}</p></details>
-        <details><summary>${t('Trocas e devoluções', 'Returns and exchanges')}</summary><p>${t('Devoluções podem ser solicitadas em até 7 dias após o recebimento, pelo', 'Returns may be requested within 7 days of delivery via')} ${waA('WhatsApp', t('Olá, Uiara. Gostaria de solicitar a devolução da aquarela ', 'Hello, Uiara. I would like to request the return of the watercolor ') + o.nome + ' (' + codigo(o) + ').')}. ${t('A obra deve ser devolvida nas mesmas condições em que foi entregue, na embalagem original e acompanhada do certificado. Obras que apresentarem danos causados após a entrega não serão aceitas para devolução.', 'The artwork must be returned in the same condition in which it was delivered, in its original packaging and with the certificate. Works damaged after delivery will not be accepted for return.')}</p></details>
+        <details><summary>${t('Trocas e devoluções', 'Returns and exchanges')}</summary><p>${t('Devoluções podem ser solicitadas em até 7 dias após o recebimento, pelo', 'Returns may be requested within 7 days of delivery via')} ${waA('WhatsApp', t('Olá, Uiara. Gostaria de solicitar a devolução da aquarela ', 'Hello, Uiara. I would like to request the return of the watercolor ') + o.nome + '.')}. ${t('A obra deve ser devolvida nas mesmas condições em que foi entregue, na embalagem original e acompanhada do certificado. Obras que apresentarem danos causados após a entrega não serão aceitas para devolução.', 'The artwork must be returned in the same condition in which it was delivered, in its original packaging and with the certificate. Works damaged after delivery will not be accepted for return.')}</p></details>
       </div>
     </div></div></div>
   <section id="mais" style="padding-top:clamp(32px,5vw,56px)">${outras.length ? `<h2>${t('Outras obras da série', 'Other works in the series')}</h2><div class="grid" style="margin-top:24px">${outras.map(cardObra).join('')}</div>
