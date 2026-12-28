@@ -91,7 +91,8 @@ const corpoObra = o => {
     ${imagens}
     <div>
       <p class="label">${t(`Série ${esc(s.nome)} · número ${o.n}`, `Series: ${esc(s.nome)} · number ${o.n}`)}</p>
-      <h1>${esc(o.nome)}</h1>${EN ? `<p class="original">Original title: <i lang="pt-BR">${esc(o.nomePt)}</i></p>` : ''}
+      <h1>${esc(o.nome)}</h1>${EN ? `<p class="original">Original title: <i lang="pt-BR">${esc(o.nomePt)}</i></p>` : ''}${o.texto ? `
+      <p class="ave">${o.texto}</p>` : ''}
       <p>${t('Aquarela original sobre papel 100% algodão, 24 × 32 cm, sem moldura. É acompanhada de um certificado de autenticidade.', 'Original watercolor on 100% cotton paper, 24 × 32 cm (9.4 × 12.6 in), unframed. It comes with a certificate of authenticity.')}</p>
       ${compra}
       <div class="info">

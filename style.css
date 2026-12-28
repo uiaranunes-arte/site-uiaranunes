@@ -275,3 +275,6 @@ nav .full{white-space:pre}
 
 /* Computador: barra do topo mais alta, com respiro acima e abaixo do nome e do menu */
 @media(min-width:761px){header .wrap{min-height:84px}html{scroll-padding-top:100px}.work .pic{top:106px}}
+
+/* Parágrafo sobre o pássaro, na página da obra */
+.work .ave{font-size:18px;line-height:1.65;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line);max-width:38em}
