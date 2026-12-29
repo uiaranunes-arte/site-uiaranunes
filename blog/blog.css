@@ -4,14 +4,14 @@
 .post h2{font-size:clamp(28px,3.4vw,38px);margin-top:1.4em}
 .post li{margin-bottom:.5em}
 .post figure{margin:32px 0}
-.post figure img{width:min(100%,480px);height:auto;margin:auto;border-radius:clamp(20px,5vw,26px)}
+.post figure img{width:min(100%,480px);height:auto;aspect-ratio:8/9;object-fit:cover;object-position:bottom;margin:auto;border-radius:clamp(20px,5vw,26px)}
 .post figcaption{margin-top:10px;font-size:15px;color:var(--mute);text-align:center}
 .post .back{margin:0 0 12px}
 
 /* Página inicial do blog */
 .posts{max-width:900px;padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,96px)}
 .posts article{display:grid;grid-template-columns:clamp(104px,20vw,176px) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;margin-top:clamp(28px,4vw,48px)}
-.posts article img{width:100%;height:auto;border-radius:20px}
+.posts article img{width:100%;height:auto;aspect-ratio:8/9;object-fit:cover;object-position:bottom;border-radius:20px}
 .posts h1{font-size:clamp(38px,5.4vw,58px)}
 .posts article h2{font-size:clamp(25px,3.2vw,34px)}
 .posts article h2 a{text-decoration:none}
