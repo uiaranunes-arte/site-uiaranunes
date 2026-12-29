@@ -279,3 +279,12 @@ nav .full{white-space:pre}
 
 /* Parágrafo sobre o pássaro, na página da obra */
 .work .ave{font-size:18px;line-height:1.65;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line);max-width:38em}
+
+/* Início: textos recentes do blog */
+.textos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
+.textos article{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2.4vw,32px);align-items:center}
+.textos img{width:100%;height:auto;border-radius:3px}
+.textos h3{font-size:clamp(26px,2.8vw,34px);font-weight:500}
+.textos h3 a{text-decoration:none}
+.textos h3 a:hover{text-decoration:underline}
+.textos p{margin:0;color:var(--mute);font-size:16px}
