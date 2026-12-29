@@ -292,3 +292,14 @@ nav .full{white-space:pre}
 .textos h3 a{text-decoration:none}
 .textos h3 a:hover{text-decoration:underline}
 .textos p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
+/* Carrossel (inicio.js acrescenta a classe .gira; sem JavaScript, os textos ficam lado a lado) */
+.textos.gira{max-width:600px;margin-inline:auto;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.textos.gira article{grid-area:1/1;grid-template-columns:clamp(96px,26vw,144px) minmax(0,1fr);gap:clamp(20px,4vw,32px);visibility:hidden}
+.textos.gira article.on{visibility:visible}
+.textos.gira img{width:100%;height:auto}
+.textos.gira h3{font-size:clamp(24px,3vw,30px)}
+.controles{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px}
+.controles .pontos{margin:0}
+.controles .seta{position:static;transform:none;box-shadow:none}
+.controles .pausa{font-size:0;padding:0;display:grid;place-items:center}
+.controles .pausa svg{width:16px;height:16px;fill:currentColor}
