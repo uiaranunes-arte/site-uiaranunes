@@ -6,6 +6,8 @@
 .post figure{margin:32px 0}
 .post figure img{width:min(100%,480px);height:auto;aspect-ratio:8/9;object-fit:cover;object-position:bottom;margin:auto;border-radius:clamp(20px,5vw,26px)}
 .post figcaption{margin-top:10px;font-size:15px;color:var(--mute);text-align:center}
+.post .trio div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+.post .trio img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:clamp(8px,2vw,20px)}
 .post .back{margin:0 0 12px}
 
 /* Página inicial do blog */
