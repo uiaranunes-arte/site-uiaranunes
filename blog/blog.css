@@ -1,0 +1,19 @@
+/* Textos do blog: complementa o style.css do site */
+.post{max-width:760px;margin-inline:auto;padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,96px)}
+.post h1{font-size:clamp(38px,5.4vw,58px)}
+.post h2{font-size:clamp(28px,3.4vw,38px);margin-top:1.4em}
+.post li{margin-bottom:.5em}
+.post figure{margin:32px 0}
+.post figure img{width:min(100%,480px);height:auto;margin:auto;border-radius:3px}
+.post figcaption{margin-top:10px;font-size:15px;color:var(--mute);text-align:center}
+.post .back{margin:0 0 12px}
+
+/* Página inicial do blog */
+.posts{padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,96px)}
+.posts article{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.posts article img{width:100%;height:auto;border-radius:3px}
+.posts article h2{font-size:clamp(30px,3.6vw,42px)}
+.posts article h2 a{text-decoration:none}
+.posts article h2 a:hover{text-decoration:underline}
+.posts article p{max-width:36em}
+@media(max-width:760px){.posts article{grid-template-columns:minmax(0,1fr)}}
