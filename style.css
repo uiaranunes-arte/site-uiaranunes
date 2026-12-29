@@ -280,11 +280,15 @@ nav .full{white-space:pre}
 /* Parágrafo sobre o pássaro, na página da obra */
 .work .ave{font-size:18px;line-height:1.65;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line);max-width:38em}
 
-/* Início: textos recentes do blog */
-.textos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}
-.textos article{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2.4vw,32px);align-items:center}
-.textos img{width:100%;height:auto;border-radius:3px}
-.textos h3{font-size:clamp(26px,2.8vw,34px);font-weight:500}
+/* Início: textos recentes do blog (discreto: vem depois das séries e das obras) */
+.recentes{padding-block:clamp(36px,5vw,64px)}
+.recentes .wrap{max-width:1000px}
+.recentes h2{font-size:clamp(28px,3vw,36px);text-align:center;margin-bottom:clamp(20px,2.6vw,32px)}
+.recentes .todos{text-align:center;margin:clamp(20px,2.6vw,32px) 0 0}
+.textos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px clamp(24px,4vw,56px)}
+.textos article{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center}
+.textos img{width:96px;height:120px;border-radius:3px}
+.textos h3{font-size:24px;margin-bottom:.3em}
 .textos h3 a{text-decoration:none}
 .textos h3 a:hover{text-decoration:underline}
-.textos p{margin:0;color:var(--mute);font-size:16px}
+.textos p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
