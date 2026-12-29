@@ -30,8 +30,16 @@ for (const p of pt.paginas) {
 }
 
 const links = ([a, b]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}${a}"/><xhtml:link rel="alternate" hreflang="en" href="${SITE}${b}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${a}"/>`;
-// O blog só existe em português e suas páginas são escritas à mão; aqui elas só entram no sitemap
-const blog = fs.readdirSync(path.join(raiz, 'blog')).filter(f => f.endsWith('.html')).sort().map(f => 'blog/' + (f === 'index.html' ? '' : f));
+// As páginas do blog são escritas à mão; aqui elas só entram no sitemap. O data-outro de cada texto em português
+// diz qual é a versão em inglês; se ele não levar a en/blog/, o texto entra sozinho.
+const blog = [];
+for (const f of fs.readdirSync(path.join(raiz, 'blog')).filter(f => f.endsWith('.html')).sort()) {
+  const a = 'blog/' + (f === 'index.html' ? '' : f);
+  const b = ler('blog/' + f).match(/data-outro="\.\.\/(en\/blog\/[^"]*)"/)?.[1];
+  if (b === undefined) { blog.push(a); continue; }
+  if (!fs.existsSync(path.join(raiz, b))) throw new Error(`blog/${f} aponta para ${b}, que não existe`);
+  pares.push([a, b]);
+}
 fs.writeFileSync(path.join(raiz, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[...pares.flatMap(p => p.map(u => `<url><loc>${SITE}${u}</loc>${links(p)}</url>`)), ...blog.map(u => `<url><loc>${SITE}${u}</loc></url>`)].join('\n')}

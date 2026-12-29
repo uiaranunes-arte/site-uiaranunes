@@ -71,7 +71,7 @@ const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '
 {
   const here = document.body.dataset.page;
   const head = document.querySelector('header');
-  const links = [['index.html',t('Início','Home'),'inicio'],['series.html',t('Séries','Series'),'series'],['obras.html',t('Obras<span class="full"> à venda</span>','Works for sale'),'obras'],['sobre.html',t('Sobre','About'),'sobre'],...(EN ? [] : [['blog/','Blog','blog']]),['perguntas.html',t('Perguntas','FAQ'),'perguntas']];
+  const links = [['index.html',t('Início','Home'),'inicio'],['series.html',t('Séries','Series'),'series'],['obras.html',t('Obras<span class="full"> à venda</span>','Works<span class="full"> for sale</span>'),'obras'],['sobre.html',t('Sobre','About'),'sobre'],['blog/','Blog','blog'],['perguntas.html',t('Perguntas','FAQ'),'perguntas']];
   const arquivo = location.pathname.split('/').pop() || 'index.html';
   const atual = /\.html$/.test(arquivo) ? arquivo : 'index.html';
   // Nas páginas de obras e séries o nome do arquivo muda com o idioma: o endereço da outra versão vem em data-outro

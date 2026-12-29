@@ -6,7 +6,7 @@
   document.getElementById('series').innerHTML = Object.entries(SERIES).map(([id, s]) => cardSerie(id, s)).join('');
   document.getElementById('disp').innerHTML = d.map(cardObra).join('');
 }
-// Textos recentes do blog em carrossel (só na página em português). Funciona com qualquer número de <article>.
+// Textos recentes do blog em carrossel. Funciona com qualquer número de <article>.
 {
   const cx = document.getElementById('textos'), itens = cx ? [...cx.querySelectorAll('article')] : [];
   if (itens.length > 1) {
@@ -16,14 +16,14 @@
     const secao = cx.closest('section');
     const icone = () => parado ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>';
     cx.insertAdjacentHTML('afterend', `<div class="controles">
-      <button type="button" class="seta" data-passo="-1" aria-label="Texto anterior">‹</button>
+      <button type="button" class="seta" data-passo="-1" aria-label="${t('Texto anterior', 'Previous post')}">‹</button>
       <div class="pontos">${itens.map(a => `<button type="button" aria-label="${esc(a.querySelector('h3').textContent)}"></button>`).join('')}</div>
-      <button type="button" class="seta" data-passo="1" aria-label="Próximo texto">›</button>
+      <button type="button" class="seta" data-passo="1" aria-label="${t('Próximo texto', 'Next post')}">›</button>
       <button type="button" class="seta pausa"></button></div>`);
     const ctl = cx.nextElementSibling, pontos = [...ctl.querySelectorAll('.pontos button')], pausa = ctl.querySelector('.pausa');
     const marcar = () => pontos.forEach((p, k) => k === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
     const agendar = () => { clearTimeout(relogio); if (!parado && !sobre) relogio = setTimeout(() => ir(i + 1, 1), TEMPO); };
-    const botao = () => { pausa.innerHTML = icone(); pausa.setAttribute('aria-label', parado ? 'Girar os textos automaticamente' : 'Pausar o carrossel'); };
+    const botao = () => { pausa.innerHTML = icone(); pausa.setAttribute('aria-label', parado ? t('Girar os textos automaticamente', 'Rotate posts automatically') : t('Pausar o carrossel', 'Pause the carousel')); };
     const ir = (n, sentido) => {
       n = (n + itens.length) % itens.length;
       if (movendo || n === i) return agendar();
