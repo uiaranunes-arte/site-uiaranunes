@@ -129,5 +129,5 @@ const arquivoDe = x => t('aquarelas/', 'en/watercolors/') + (x.slug || x.id) + '
     ...OBRAS.map(o => ({chave: 'obra:' + o.id, arquivo: arquivoDe(o), titulo: tituloObra(o), descricao: descricaoObra(o), imagem: o.img, page: 'obras', dados: url => dadosObra(o, url), corpo: corpoObra(o)})),
     ...Object.entries(SERIES).map(([id, s]) => ({chave: 'serie:' + id, arquivo: arquivoDe(s), titulo: tituloSerie(s), descricao: descricaoSerie(s), imagem: s.capa, page: 'series', corpo: corpoSerie(id, s), scripts: `\n<script src="${RAIZ}serie-filtro.js"></script>`}))
   ],
-  documento, SITE
+  documento, SITE, TRECHOS
 });

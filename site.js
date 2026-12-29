@@ -63,10 +63,28 @@ const cardSerie = (id, s) => {
     <div class="pic"><img src="${RAIZ}img/${esc(s.capa)}" alt="" loading="lazy"></div>
     <div><p class="label">${t(`${n} de ${s.total} obras pintadas`, `${n} of ${s.total} works painted`)} · ${d} ${t(d === 1 ? 'disponível' : 'disponíveis', 'available')}</p><h3>${esc(s.nome)}</h3><p class="meta">${esc(s.resumo)}</p><span class="more">${t('Ver a série', 'View series')} →</span></div></a>`;
 };
+const cartaoDestaque = o => `<a class="art" href="${esc(pagina(o))}"><img src="${RAIZ}img/${esc(o.img)}" alt="${esc(o.alt)}"></a>
+    <div class="cap"><span><b>${esc(o.nome)}</b> · ${t('Série', 'Series:')} ${esc(SERIES[o.serie].nome)}</span><span>${vendida(o) ? `<a href="${BASE}obras.html">${t('Ver obras disponíveis', 'View available works')}</a>` : brl(o.preco) + t(' · disponível', ' · available')}</span></div>`;
+const totalObras = n => n + (n === 1 ? t(' obra', ' work') : t(' obras', ' works'));
+// Trechos das páginas início, obras e séries que dependem das obras. gerar.js grava cada um no HTML, para os buscadores;
+// no navegador, preenche() só troca o trecho se o HTML estiver diferente dos dados.
+const TRECHOS = {
+  destaque: () => cartaoDestaque(OBRAS.find(o => o.id === DESTAQUE) || OBRAS.find(o => !vendida(o) && o.img)),
+  series: () => Object.entries(SERIES).map(([id, s]) => cardSerie(id, s)).join(''),
+  disp: () => OBRAS.filter(o => !vendida(o) && o.img).map(cardObra).join(''),
+  total: () => totalObras(OBRAS.length),
+  grid: () => [...OBRAS].sort((a, b) => a.n - b.n).map(cardObra).join('')
+};
 const waA = (txt, msg) => `<a href="${esc(waLink(msg))}" target="_blank" rel="noopener">${txt}</a>`;
 const waLink = txt => CONTATO.whatsapp ? 'https://wa.me/' + CONTATO.whatsapp + '?text=' + encodeURIComponent(txt) : '';
 
 // === FIM DOS DADOS === (ferramentas/gerar.js usa tudo o que está acima desta linha)
+
+const preenche = (id, html = TRECHOS[id]()) => {
+  const el = document.getElementById(id), novo = document.createElement('template');
+  novo.innerHTML = html;
+  if (el.innerHTML !== novo.innerHTML) el.innerHTML = html;
+};
 
 {
   const here = document.body.dataset.page;

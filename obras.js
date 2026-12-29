@@ -9,8 +9,8 @@
     if (st.ordem === 'nome') l.sort((a, b) => a.nome.localeCompare(b.nome, t('pt', 'en')));
     else if (st.ordem === 'disp') l.sort((a, b) => vendida(a) - vendida(b) || a.n - b.n);
     else l.sort((a, b) => a.n - b.n);
-    document.getElementById('total').textContent = l.length + (l.length === 1 ? t(' obra', ' work') : t(' obras', ' works'));
-    document.getElementById('grid').innerHTML = l.length ? l.map(cardObra).join('') : `<p class="empty">${t('Nenhuma obra com esses filtros.', 'No works match these filters.')}</p>`;
+    preenche('total', totalObras(l.length));
+    preenche('grid', l.length ? l.map(cardObra).join('') : `<p class="empty">${t('Nenhuma obra com esses filtros.', 'No works match these filters.')}</p>`);
   };
   elC.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.serie = b.dataset.k; draw(); } });
   document.getElementById('disp').addEventListener('change', e => { st.disp = e.target.checked; draw(); });

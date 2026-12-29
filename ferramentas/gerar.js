@@ -1,4 +1,5 @@
 // Gera a página de cada obra e série, em português e inglês, e o sitemap.xml.
+// Também grava as obras e séries dentro de index.html, obras.html e series.html, entre os comentários "gerado".
 // Uso, na pasta do site: node ferramentas/gerar.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const raiz = path.join(__dirname, '..');
@@ -7,7 +8,7 @@ const ler = f => fs.readFileSync(path.join(raiz, f), 'utf8');
 const [dados, resto] = ler('site.js').split('// === FIM DOS DADOS ===');
 if (resto === undefined) throw new Error('Não encontrei a linha "FIM DOS DADOS" em site.js');
 const modelos = ler('ferramentas/modelos.js');
-const idioma = lang => vm.runInNewContext(dados + modelos, {document: {documentElement: {lang, dataset: {base: '../'}}}});
+const idioma = (lang, base = '../') => vm.runInNewContext(dados + modelos, {document: {documentElement: {lang, dataset: {base}}}});
 const pt = idioma('pt-BR'), en = idioma('en'), SITE = pt.SITE;
 
 // Apaga as páginas geradas antes, para não sobrar a de uma obra que mudou de nome
@@ -26,6 +27,21 @@ for (const p of pt.paginas) {
       ...eu, url, outraUrl: SITE + outra.arquivo, dados: eu.dados?.(url),
       outro: path.posix.relative(path.posix.dirname(eu.arquivo), outra.arquivo)
     }));
+  }
+}
+
+// Só o conteúdo do elemento entre <!-- gerado:id --> e <!-- /gerado:id --> é refeito; o resto da página é escrito à mão
+const TRECHOS_DE = {'index.html': ['destaque', 'series', 'disp'], 'obras.html': ['total', 'grid'], 'series.html': ['series']};
+for (const [lang, pasta] of [['pt-BR', ''], ['en', 'en/']]) {
+  const {TRECHOS} = idioma(lang, '');
+  for (const [f, ids] of Object.entries(TRECHOS_DE)) {
+    let html = ler(pasta + f);
+    for (const id of ids) {
+      const re = new RegExp(`(<!-- gerado:${id} -->\\s*<[^>]*>)[\\s\\S]*?(</\\w+>\\s*<!-- /gerado:${id} -->)`);
+      if (!re.test(html)) throw new Error(`Não encontrei o trecho gerado:${id} em ${pasta + f}`);
+      html = html.replace(re, (_, abre, fecha) => abre + TRECHOS[id]() + fecha);
+    }
+    fs.writeFileSync(path.join(raiz, pasta + f), html);
   }
 }
 
