@@ -10,6 +10,15 @@
 .post .trio img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:clamp(8px,2vw,20px)}
 .post .back{margin:0 0 12px}
 
+/* Leia também: dois textos relacionados, no fim de cada texto */
+.post:has(+.leia){padding-bottom:0}
+.leia{max-width:760px;margin:clamp(40px,5vw,56px) auto clamp(48px,7vw,96px);padding:clamp(22px,4vw,36px);background:var(--paper);border-radius:28px}
+.leia h2{font-size:clamp(28px,3.4vw,36px);margin:0 0 20px}
+.leia div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px clamp(20px,3vw,32px)}
+.leia a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;text-decoration:none;font:500 25px/1.1 'Cormorant Garamond',Georgia,serif}
+.leia a:hover span{text-decoration:underline}
+.leia img{width:100%;height:auto;aspect-ratio:8/9;object-fit:cover;object-position:bottom;border-radius:20px}
+
 /* Página inicial do blog: o primeiro <article> é o destaque; os outros formam a grade */
 .posts{max-width:1080px;padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.5vw,56px) clamp(24px,3.5vw,44px)}
 .posts>h1,.posts>.lead,.posts article:first-of-type{grid-column:1/-1}
