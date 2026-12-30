@@ -10,13 +10,28 @@
 .post .trio img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:clamp(8px,2vw,20px)}
 .post .back{margin:0 0 12px}
 
-/* Página inicial do blog */
-.posts{max-width:900px;padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,96px)}
-.posts article{display:grid;grid-template-columns:clamp(104px,20vw,176px) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;margin-top:clamp(28px,4vw,48px)}
-.posts article img{width:100%;height:auto;aspect-ratio:8/9;object-fit:cover;object-position:bottom;border-radius:20px}
-.posts h1{font-size:clamp(38px,5.4vw,58px)}
-.posts article h2{font-size:clamp(25px,3.2vw,34px)}
+/* Página inicial do blog: o primeiro <article> é o destaque; os outros formam a grade */
+.posts{max-width:1080px;padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.5vw,56px) clamp(24px,3.5vw,44px)}
+.posts>h1,.posts>.lead,.posts article:first-of-type{grid-column:1/-1}
+.posts>h1{font-size:clamp(38px,5.4vw,58px);margin:0}
+.posts>.lead{margin:calc(12px - clamp(36px,4.5vw,56px)) 0 0}
+.posts article{display:flex;flex-direction:column;gap:18px}
+.posts article>a{flex:none;width:min(100%,200px)}
+.posts article img{width:100%;height:auto;aspect-ratio:8/9;object-fit:cover;object-position:bottom;border-radius:24px}
+.posts article h2{font-size:28px}
 .posts article h2 a{text-decoration:none}
 .posts article h2 a:hover{text-decoration:underline}
-.posts article p{max-width:36em}
-@media(max-width:760px){.posts article{align-items:start}.posts article p{font-size:16px;line-height:1.5}}
+.posts article p{margin:0 0 10px}
+.posts article:not(:first-of-type) p:not(:last-child){font-size:16px;line-height:1.5;color:var(--mute);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.posts article:first-of-type{flex-direction:row;align-items:center;gap:clamp(20px,4.5vw,56px);background:var(--paper);border-radius:28px;padding:clamp(20px,3.5vw,40px)}
+.posts article:first-of-type>a{width:clamp(180px,24vw,240px)}
+.posts article:first-of-type h2{font-size:clamp(30px,4vw,44px)}
+@media(max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.posts{grid-template-columns:minmax(0,1fr);row-gap:32px}
+.posts>.lead{margin-top:-20px}
+.posts article:not(:first-of-type){flex-direction:row;align-items:start;gap:18px}
+.posts article:not(:first-of-type)>a{width:108px}
+.posts article:not(:first-of-type) h2{font-size:25px}
+.posts article:first-of-type{flex-direction:column;align-items:start}
+}
