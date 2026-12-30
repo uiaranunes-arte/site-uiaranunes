@@ -16,7 +16,7 @@ const dadosObra = (o, url) => ({
   '@context': 'https://schema.org',
   '@type': vendida(o) ? 'VisualArtwork' : ['VisualArtwork', 'Product'],
   name: o.nome, description: descricaoObra(o), url, image: SITE + 'img/' + o.img,
-  artform: t('Pintura', 'Painting'), artMedium: t('Aquarela', 'Watercolor'), artworkSurface: t('Papel 100% algodão', '100% cotton paper'),
+  artform: t('Pintura', 'Painting'), artMedium: t('Aquarela', 'Watercolor'), artworkSurface: t('Papel 100% algodão, livre de ácido', '100% cotton, acid-free paper'),
   creator: {'@type': 'Person', name: 'Uiara Nunes', url: SITE},
   offers: vendida(o) ? undefined : {'@type': 'Offer', price: o.preco, priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url}
 });
@@ -93,7 +93,7 @@ const corpoObra = o => {
       <p class="label">${t(`Série ${esc(s.nome)} · número ${o.n}`, `Series: ${esc(s.nome)} · number ${o.n}`)}</p>
       <h1>${esc(o.nome)}</h1>${EN ? `<p class="original">Original title: <i lang="pt-BR">${esc(o.nomePt)}</i></p>` : ''}${o.texto ? `
       <p class="ave">${o.texto}</p>` : ''}
-      <p>${t('Aquarela original feita com tintas profissionais sobre papel 100% algodão, 24 × 32 cm, sem moldura. É acompanhada de um certificado de autenticidade.', 'Original watercolor painted with professional-grade paints on 100% cotton paper, 24 × 32 cm (9.4 × 12.6 in), unframed. It comes with a certificate of authenticity.')}</p>
+      <p>${t('Aquarela original feita com tintas profissionais sobre papel 100% algodão, livre de ácido (acid free). Mede 24 × 32 cm, sem moldura. É acompanhada de um certificado de autenticidade.', 'Original watercolor painted with professional-grade paints on 100% cotton, acid-free paper. It measures 24 × 32 cm (9.4 × 12.6 in), unframed. It comes with a certificate of authenticity.')}</p>
       ${compra}
       <div class="info">
         <details open><summary>${t('Envio', 'Shipping')}</summary><p>${t('Frete incluído no valor da obra, com envio para todo o território nacional.', 'Shipping anywhere in Brazil is included in the price of the artwork.')}</p></details>
